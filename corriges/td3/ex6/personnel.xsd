@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="personnel">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="employe" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nom" type="xs:string"/>
+              <xs:element name="fonction" type="xs:string"/>
+              <xs:element name="service" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="matricule" type="matriculeType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- unique (dérivé de xs:ID) et de la forme E + 4 chiffres -->
+  <xs:simpleType name="matriculeType">
+    <xs:restriction base="xs:ID">
+      <xs:pattern value="E[0-9]{4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schéma EN PROFONDEUR (poupées russes) : un seul élément global, la racine ;
+     tout le reste est défini localement, à l'endroit où il apparaît. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="scene">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="figure" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:choice>
+              <xs:element name="rectangle">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="sommet" minOccurs="2" maxOccurs="2">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="abscisse" type="xs:decimal"/>
+                          <xs:element name="ordonnee" type="xs:decimal"/>
+                        </xs:sequence>
+                        <xs:attribute name="num" type="xs:positiveInteger"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="cercle">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="centre">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="abscisse" type="xs:decimal"/>
+                          <xs:element name="ordonnee" type="xs:decimal"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="rayon" type="xs:decimal"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="poly">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="sommet" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="abscisse" type="xs:decimal"/>
+                          <xs:element name="ordonnee" type="xs:decimal"/>
+                        </xs:sequence>
+                        <xs:attribute name="num" type="xs:positiveInteger"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="nbsommet" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:choice>
+            <xs:attribute name="couche" type="xs:nonNegativeInteger" use="required"/>
+            <xs:attribute name="couleur" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="blanc"/>
+                  <xs:enumeration value="noir"/>
+                  <xs:enumeration value="hachure"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="unite" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="mm"/>
+            <xs:enumeration value="cm"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="repere" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="ortho-direct"/>
+            <xs:enumeration value="ortho-inverse"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="origine" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="haut-gauche"/>
+            <xs:enumeration value="bas-gauche"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

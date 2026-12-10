@@ -1,0 +1,2 @@
+# Les CSV gardent leurs fins de ligne CRLF (RFC 4180) et leur BOM
+*.csv -text

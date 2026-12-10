@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- livre1.xml : aucune information en attribut, tout est en éléments -->
+<livre>
+  <titre>Les formats de données</titre>
+  <auteur>
+    <nom>Sagna</nom>
+    <prenom>Fatou</prenom>
+  </auteur>
+  <auteur>
+    <nom>Sarr</nom>
+    <prenom>Awa</prenom>
+  </auteur>
+  <section>
+    <titre>Le texte structuré</titre>
+    <chapitre>
+      <titre>Le format CSV</titre>
+      <paragraphe>Un fichier CSV range un tableau dans un simple fichier texte.</paragraphe>
+      <paragraphe>Chaque ligne est un enregistrement ; un séparateur délimite les champs.</paragraphe>
+    </chapitre>
+    <chapitre>
+      <titre>Le format XML</titre>
+      <paragraphe>XML décrit des données arborescentes avec des balises.</paragraphe>
+      <paragraphe>Un document bien formé possède un seul élément racine.</paragraphe>
+    </chapitre>
+  </section>
+  <section>
+    <titre>La validation</titre>
+    <chapitre>
+      <titre>Les DTD</titre>
+      <paragraphe>Une DTD décrit la grammaire d'un document.</paragraphe>
+      <paragraphe>Elle déclare les éléments, les attributs et les entités.</paragraphe>
+    </chapitre>
+    <chapitre>
+      <titre>Les schémas XML</titre>
+      <paragraphe>Un schéma XML ajoute des types aux données.</paragraphe>
+      <paragraphe>Il s'écrit lui-même en XML.</paragraphe>
+    </chapitre>
+  </section>
+</livre>

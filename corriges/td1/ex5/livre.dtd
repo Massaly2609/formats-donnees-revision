@@ -1,0 +1,17 @@
+<!-- Q4 : l'entité paramétrique définit l'attribut titre une seule fois -->
+<!ENTITY % titre "titre CDATA #REQUIRED">
+
+<!ELEMENT livre (auteur+, section+)>
+<!ATTLIST livre %titre;>
+
+<!ELEMENT auteur EMPTY>
+<!ATTLIST auteur nom    CDATA #REQUIRED
+                 prenom CDATA #REQUIRED>
+
+<!ELEMENT section (chapitre+)>
+<!ATTLIST section %titre;>
+
+<!ELEMENT chapitre (paragraphe+)>
+<!ATTLIST chapitre %titre;>
+
+<!ELEMENT paragraphe (#PCDATA)>

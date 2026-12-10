@@ -1,0 +1,15 @@
+# Supports du cours : ne pas publier
+*.pdf
+
+# Secrets et configuration locale
+config.php
+.env
+.claude/
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.tmp
+~$*

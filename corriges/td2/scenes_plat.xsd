@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schéma À PLAT : tous les éléments et attributs sont globaux (enfants directs
+     de xs:schema) et sont assemblés avec ref="...". -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ===== Attributs globaux ===== -->
+  <xs:attribute name="unite">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="mm"/>
+        <xs:enumeration value="cm"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+  <xs:attribute name="repere">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="ortho-direct"/>
+        <xs:enumeration value="ortho-inverse"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+  <xs:attribute name="origine">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="haut-gauche"/>
+        <xs:enumeration value="bas-gauche"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+  <xs:attribute name="couleur">
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="blanc"/>
+        <xs:enumeration value="noir"/>
+        <xs:enumeration value="hachure"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+  <xs:attribute name="couche" type="xs:nonNegativeInteger"/>
+  <xs:attribute name="nbsommet" type="xs:positiveInteger"/>
+  <xs:attribute name="num" type="xs:positiveInteger"/>
+
+  <!-- ===== Éléments de type simple ===== -->
+  <xs:element name="abscisse" type="xs:decimal"/>
+  <xs:element name="ordonnee" type="xs:decimal"/>
+  <xs:element name="rayon" type="xs:decimal"/>
+
+  <!-- ===== Éléments de type complexe ===== -->
+  <xs:element name="scene">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="figure" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute ref="unite" use="required"/>
+      <xs:attribute ref="repere" use="required"/>
+      <xs:attribute ref="origine" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="figure">
+    <xs:complexType>
+      <xs:choice>
+        <xs:element ref="rectangle"/>
+        <xs:element ref="cercle"/>
+        <xs:element ref="poly"/>
+      </xs:choice>
+      <xs:attribute ref="couche" use="required"/>
+      <xs:attribute ref="couleur" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="cercle">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="centre"/>
+        <xs:element ref="rayon"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="centre">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="abscisse"/>
+        <xs:element ref="ordonnee"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="poly">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="sommet" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute ref="nbsommet" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="rectangle">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="sommet" minOccurs="2" maxOccurs="2"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="sommet">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="abscisse"/>
+        <xs:element ref="ordonnee"/>
+      </xs:sequence>
+      <xs:attribute ref="num"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

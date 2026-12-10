@@ -1,0 +1,10 @@
+<!-- document.dtd : DTD EXTERNE, rangée dans le même dossier que document.xml.
+     Un fichier .dtd ne contient que des déclarations : jamais de <!DOCTYPE>. -->
+<!ELEMENT document (date, auteur, objet?)>
+<!ATTLIST document reference ID #REQUIRED
+                   type (attestation | note_de_service | arrete | courrier) #REQUIRED>
+<!ELEMENT date (#PCDATA)>
+<!ELEMENT auteur (nom, fonction?)>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT fonction (#PCDATA)>
+<!ELEMENT objet (#PCDATA)>

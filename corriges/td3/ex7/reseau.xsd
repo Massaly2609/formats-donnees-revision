@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="reseau">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ligne" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <!-- plusieurs stations : au moins 2 -->
+              <xs:element name="station" minOccurs="2" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:simpleContent>
+                    <xs:extension base="xs:string">
+                      <xs:attribute name="ordre" type="xs:positiveInteger" use="required"/>
+                    </xs:extension>
+                  </xs:simpleContent>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="numero" type="xs:ID" use="required"/>
+            <xs:attribute name="mode" default="bus">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="bus"/>
+                  <xs:enumeration value="tram"/>
+                  <xs:enumeration value="train"/>
+                  <xs:enumeration value="bateau"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="ville" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

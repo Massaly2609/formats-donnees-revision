@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patient xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="patient.xsd"
+         id="P001">
+  <nom>Badji</nom>
+  <naissance>1990-04-12</naissance>
+  <examens>
+    <examen date="2026-11-03">
+      <type>Glycémie</type>
+      <resultat>0,95 g/L</resultat>
+    </examen>
+    <examen date="2026-11-20">
+      <type>Radiographie thoracique</type>
+    </examen>
+  </examens>
+</patient>

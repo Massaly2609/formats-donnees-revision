@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="simulation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="environnement">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nom" type="xs:string"/>
+              <xs:element name="largeur" type="xs:positiveInteger"/>
+              <xs:element name="hauteur" type="xs:positiveInteger"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="agents">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="agent" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                  <xs:attribute name="type" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="reactif"/>
+                        <xs:enumeration value="cognitif"/>
+                        <xs:enumeration value="hybride"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="etat" default="actif">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="actif"/>
+                        <xs:enumeration value="inactif"/>
+                        <xs:enumeration value="bloque"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="nom" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

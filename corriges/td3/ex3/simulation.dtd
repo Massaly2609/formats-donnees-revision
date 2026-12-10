@@ -1,0 +1,15 @@
+<!ELEMENT simulation (environnement, agents)>
+<!ATTLIST simulation nom CDATA #IMPLIED>
+
+<!-- un environnement unique : aucun opérateur = exactement une fois -->
+<!ELEMENT environnement (nom, largeur, hauteur)>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT largeur (#PCDATA)>
+<!ELEMENT hauteur (#PCDATA)>
+
+<!-- au moins un agent : + -->
+<!ELEMENT agents (agent+)>
+<!ELEMENT agent EMPTY>
+<!ATTLIST agent id   ID                             #REQUIRED
+                type (reactif | cognitif | hybride) #REQUIRED
+                etat (actif | inactif | bloque)     "actif">

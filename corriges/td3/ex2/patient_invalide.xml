@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE patient SYSTEM "patient.dtd">
+<patient id="P002">
+  <nom>Sané</nom>
+  <naissance>1985-09-30</naissance>
+  <examens>
+    <!-- INVALIDE : il manque l'attribut date, obligatoire (#REQUIRED) -->
+    <examen>
+      <type>Échographie</type>
+    </examen>
+  </examens>
+</patient>

@@ -1,0 +1,11 @@
+<!-- au moins une ligne : + -->
+<!ELEMENT reseau (ligne+)>
+<!ATTLIST reseau ville CDATA #REQUIRED>
+
+<!-- plusieurs stations par ligne = au moins 2 : (station, station+) -->
+<!ELEMENT ligne (station, station+)>
+<!ATTLIST ligne numero ID #REQUIRED
+                mode   (bus | tram | train | bateau) "bus">
+
+<!ELEMENT station (#PCDATA)>
+<!ATTLIST station ordre CDATA #REQUIRED>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="patient">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="nom" type="xs:string"/>
+        <xs:element name="naissance" type="xs:date"/>
+        <xs:element name="examens">
+          <xs:complexType>
+            <xs:sequence>
+              <!-- au moins un examen : minOccurs vaut 1 par défaut -->
+              <xs:element name="examen" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="type" type="xs:string"/>
+                    <xs:element name="resultat" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                  <xs:attribute name="date" type="xs:date" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:ID" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

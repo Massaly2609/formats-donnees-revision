@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE catalogue SYSTEM "catalogue.dtd">
+<catalogue>
+  <livre isbn="978-2-1234-5678-9" langue="fr">
+    <titre>Introduction à XML</titre>
+    <auteur>Awa Coly</auteur>
+    <auteur>Moussa Ndiaye</auteur>
+    <annee>2024</annee>
+    <editeur>Éditions du Fleuve</editeur>
+  </livre>
+  <livre isbn="978-2-9876-5432-1">
+    <titre>Bases de données relationnelles</titre>
+    <auteur>Fatou Sagna</auteur>
+    <annee>2021</annee>
+  </livre>
+</catalogue>

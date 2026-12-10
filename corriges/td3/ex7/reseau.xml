@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reseau SYSTEM "reseau.dtd">
+<reseau ville="Ziguinchor">
+  <ligne numero="L1" mode="bus">
+    <station ordre="1">Gare routière</station>
+    <station ordre="2">Marché central</station>
+    <station ordre="3">Université</station>
+  </ligne>
+  <ligne numero="L2">
+    <station ordre="1">Port</station>
+    <station ordre="2">Hôpital</station>
+  </ligne>
+</reseau>

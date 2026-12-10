@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE commande SYSTEM "commande.dtd">
+<commande numero="CMD-2026-0042" date="2026-12-08">
+  <client>
+    <nom>Coly</nom>
+    <prenom>Awa</prenom>
+    <email>awa.coly@exemple.sn</email>
+  </client>
+  <produits>
+    <produit>
+      <nom>Clé USB 64 Go</nom>
+      <prix devise="FCFA">7500</prix>
+      <quantite>2</quantite>
+    </produit>
+    <produit>
+      <nom>Souris sans fil</nom>
+      <prix>6000</prix>
+      <quantite>1</quantite>
+    </produit>
+  </produits>
+  <montantTotal devise="FCFA">21000</montantTotal>
+</commande>

@@ -1,0 +1,11 @@
+<!ELEMENT patient (nom, naissance, examens)>
+<!ATTLIST patient id ID #REQUIRED>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT naissance (#PCDATA)>
+<!-- au moins un examen : + -->
+<!ELEMENT examens (examen+)>
+<!ELEMENT examen (type, resultat?)>
+<!-- une date obligatoire pour chaque examen : #REQUIRED -->
+<!ATTLIST examen date CDATA #REQUIRED>
+<!ELEMENT type (#PCDATA)>
+<!ELEMENT resultat (#PCDATA)>

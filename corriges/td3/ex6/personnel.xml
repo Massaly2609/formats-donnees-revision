@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE personnel SYSTEM "personnel.dtd">
+<personnel>
+  <employe matricule="E1024">
+    <nom>Diédhiou</nom>
+    <fonction>Développeur</fonction>
+    <service>Informatique</service>
+  </employe>
+  <employe matricule="E1025">
+    <nom>Mané</nom>
+    <fonction>Directrice</fonction>
+  </employe>
+  <employe matricule="E1031">
+    <nom>Goudiaby</nom>
+    <fonction>Comptable</fonction>
+    <service>Finances</service>
+  </employe>
+</personnel>

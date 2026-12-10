@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="commande">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="client">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nom" type="xs:string"/>
+              <xs:element name="prenom" type="xs:string"/>
+              <xs:element name="email" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="produits">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="produit" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="nom" type="xs:string"/>
+                    <xs:element name="prix" type="montantType"/>
+                    <xs:element name="quantite" type="xs:positiveInteger"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="montantTotal" type="montantType"/>
+      </xs:sequence>
+      <xs:attribute name="numero" type="xs:ID" use="required"/>
+      <xs:attribute name="date" type="xs:date" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- type simple nommé : la liste des devises -->
+  <xs:simpleType name="deviseType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FCFA"/>
+      <xs:enumeration value="EUR"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- type complexe à contenu simple : un nombre + un attribut -->
+  <xs:complexType name="montantType">
+    <xs:simpleContent>
+      <xs:extension base="xs:decimal">
+        <xs:attribute name="devise" type="deviseType" default="FCFA"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+</xs:schema>

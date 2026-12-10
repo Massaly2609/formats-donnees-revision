@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE scene SYSTEM "scenes.dtd">
+<scene unite="cm" repere="ortho-inverse" origine="haut-gauche">
+  <figure couche="40" couleur="blanc">
+    <rectangle>
+      <sommet><abscisse>2</abscisse><ordonnee>2</ordonnee></sommet>
+      <sommet><abscisse>8</abscisse><ordonnee>5</ordonnee></sommet>
+    </rectangle>
+  </figure>
+  <figure couche="30" couleur="hachure">
+    <cercle>
+      <centre><abscisse>9</abscisse><ordonnee>6</ordonnee></centre>
+      <rayon>4</rayon>
+    </cercle>
+  </figure>
+  <figure couche="20" couleur="blanc">
+    <poly nbsommet="5">
+      <sommet num="1"><abscisse>3</abscisse><ordonnee>8</ordonnee></sommet>
+      <sommet num="2"><abscisse>10</abscisse><ordonnee>8</ordonnee></sommet>
+      <sommet num="3"><abscisse>14</abscisse><ordonnee>11</ordonnee></sommet>
+      <sommet num="4"><abscisse>4</abscisse><ordonnee>17</ordonnee></sommet>
+      <sommet num="5"><abscisse>6</abscisse><ordonnee>12</ordonnee></sommet>
+    </poly>
+  </figure>
+  <figure couche="10" couleur="noir">
+    <poly nbsommet="3">
+      <sommet><abscisse>12</abscisse><ordonnee>12</ordonnee></sommet>
+      <sommet><abscisse>16</abscisse><ordonnee>6</ordonnee></sommet>
+      <sommet><abscisse>16</abscisse><ordonnee>12</ordonnee></sommet>
+    </poly>
+  </figure>
+</scene>

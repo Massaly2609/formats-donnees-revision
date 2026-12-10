@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="cours">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="intitule" type="xs:string"/>
+        <!-- un seul enseignant : minOccurs = maxOccurs = 1 par défaut -->
+        <xs:element name="enseignant" type="xs:string"/>
+        <!-- crédits obligatoires : pas de minOccurs="0" -->
+        <xs:element name="credits" type="xs:positiveInteger"/>
+      </xs:sequence>
+      <xs:attribute name="code" type="xs:ID" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

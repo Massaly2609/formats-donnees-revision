@@ -1,0 +1,19 @@
+<!ELEMENT commande (client, produits, montantTotal)>
+<!ATTLIST commande numero ID    #REQUIRED
+                   date   CDATA #REQUIRED>
+
+<!ELEMENT client (nom, prenom, email?)>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT prenom (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+
+<!-- au moins un produit : + -->
+<!ELEMENT produits (produit+)>
+<!-- prix et quantité obligatoires : ni ? ni * -->
+<!ELEMENT produit (nom, prix, quantite)>
+<!ELEMENT prix (#PCDATA)>
+<!ATTLIST prix devise (FCFA | EUR) "FCFA">
+<!ELEMENT quantite (#PCDATA)>
+
+<!ELEMENT montantTotal (#PCDATA)>
+<!ATTLIST montantTotal devise (FCFA | EUR) "FCFA">

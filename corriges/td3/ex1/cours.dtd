@@ -1,0 +1,5 @@
+<!ELEMENT cours (intitule, enseignant, credits)>
+<!ATTLIST cours code ID #REQUIRED>
+<!ELEMENT intitule (#PCDATA)>
+<!ELEMENT enseignant (#PCDATA)>
+<!ELEMENT credits (#PCDATA)>

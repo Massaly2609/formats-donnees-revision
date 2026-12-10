@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE projet SYSTEM "projet.dtd">
+<projet code="PR-2026-07" debut="2026-01-15">
+  <titre>Données ouvertes pour l'agriculture en Casamance</titre>
+  <resume>Projet porté par le &dept; de l'&uasz;.</resume>
+  <responsables>
+    <responsable role="coordinateur">
+      <nom>Diédhiou</nom>
+      <prenom>Lamine</prenom>
+      <organisme>&uasz;</organisme>
+    </responsable>
+    <responsable>
+      <nom>Sagna</nom>
+      <prenom>Fatou</prenom>
+      <organisme>&dept;</organisme>
+    </responsable>
+  </responsables>
+  <partenaires>&listePartenaires;</partenaires>
+</projet>

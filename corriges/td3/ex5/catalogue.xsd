@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="catalogue">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="livre" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="titre" type="xs:string"/>
+              <xs:element name="auteur" type="xs:string" maxOccurs="unbounded"/>
+              <xs:element name="annee" type="xs:gYear"/>
+              <xs:element name="editeur" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="isbn" type="isbnType" use="required"/>
+            <xs:attribute name="langue" default="fr">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="fr"/>
+                  <xs:enumeration value="en"/>
+                  <xs:enumeration value="wo"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ISBN-13 : 978 ou 979 puis 10 chiffres, tirets facultatifs -->
+  <xs:simpleType name="isbnType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="97[89](-?[0-9]){10}"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

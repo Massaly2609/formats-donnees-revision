@@ -1,0 +1,18 @@
+<!-- DTD pour décrire une scène géométrique (annexe 1 de la fiche) -->
+<!ELEMENT scene (figure+)>
+<!ATTLIST scene unite (mm | cm) #REQUIRED
+                repere (ortho-direct | ortho-inverse) #REQUIRED
+                origine (haut-gauche | bas-gauche) #REQUIRED>
+<!ELEMENT figure (rectangle | cercle | poly)>
+<!ATTLIST figure couche CDATA #REQUIRED
+                 couleur (blanc | noir | hachure) #REQUIRED>
+<!ELEMENT cercle (centre, rayon)>
+<!ELEMENT centre (abscisse, ordonnee)>
+<!ELEMENT rayon (#PCDATA)>
+<!ELEMENT poly (sommet+)>
+<!ATTLIST poly nbsommet CDATA #REQUIRED>
+<!ELEMENT rectangle (sommet, sommet)>
+<!ELEMENT sommet (abscisse, ordonnee)>
+<!ATTLIST sommet num CDATA #IMPLIED>
+<!ELEMENT abscisse (#PCDATA)>
+<!ELEMENT ordonnee (#PCDATA)>

@@ -1,0 +1,24 @@
+<!-- Entité paramétrique : un morceau de DTD réutilisé (s'emploie avec %nom;) -->
+<!ENTITY % personne "nom, prenom, organisme">
+
+<!ELEMENT projet (titre, resume, responsables, partenaires)>
+<!ATTLIST projet code  ID    #REQUIRED
+                 debut CDATA #IMPLIED>
+<!ELEMENT titre (#PCDATA)>
+<!ELEMENT resume (#PCDATA)>
+<!ELEMENT responsables (responsable+)>
+<!ELEMENT responsable (%personne;)>
+<!ATTLIST responsable role (coordinateur | membre) "membre">
+<!ELEMENT partenaires (partenaire*)>
+<!ELEMENT partenaire (#PCDATA)>
+<!ATTLIST partenaire pays CDATA #IMPLIED>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT prenom (#PCDATA)>
+<!ELEMENT organisme (#PCDATA)>
+
+<!-- Entités générales INTERNES : un texte défini ici, réutilisé avec &nom; -->
+<!ENTITY uasz "Université Assane Seck de Ziguinchor">
+<!ENTITY dept "Département d'informatique">
+
+<!-- Entité générale EXTERNE : son contenu est dans un autre fichier -->
+<!ENTITY listePartenaires SYSTEM "partenaires.ent">

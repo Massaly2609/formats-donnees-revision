@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Un schéma ne connaît pas les entités : le texte est écrit en clair -->
+<projet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="projet.xsd"
+        code="PR-2026-07" debut="2026-01-15">
+  <titre>Données ouvertes pour l'agriculture en Casamance</titre>
+  <resume>Projet porté par le Département d'informatique de l'Université Assane Seck de Ziguinchor.</resume>
+  <responsables>
+    <responsable role="coordinateur">
+      <nom>Diédhiou</nom>
+      <prenom>Lamine</prenom>
+      <organisme>Université Assane Seck de Ziguinchor</organisme>
+    </responsable>
+    <responsable>
+      <nom>Sagna</nom>
+      <prenom>Fatou</prenom>
+      <organisme>Département d'informatique</organisme>
+    </responsable>
+  </responsables>
+  <partenaires>
+    <partenaire pays="Sénégal">Coopérative agricole de Bignona</partenaire>
+    <partenaire pays="France">Laboratoire partenaire de Montpellier</partenaire>
+  </partenaires>
+</projet>

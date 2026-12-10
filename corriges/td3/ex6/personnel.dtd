@@ -1,0 +1,8 @@
+<!ELEMENT personnel (employe+)>
+<!-- service facultatif : ? -->
+<!ELEMENT employe (nom, fonction, service?)>
+<!-- matricule obligatoire et unique : ID #REQUIRED -->
+<!ATTLIST employe matricule ID #REQUIRED>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT fonction (#PCDATA)>
+<!ELEMENT service (#PCDATA)>

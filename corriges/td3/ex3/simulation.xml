@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE simulation SYSTEM "simulation.dtd">
+<simulation nom="Propagation d'une information">
+  <environnement>
+    <nom>Grille 20 x 20</nom>
+    <largeur>20</largeur>
+    <hauteur>20</hauteur>
+  </environnement>
+  <agents>
+    <agent id="a1" type="reactif" etat="actif"/>
+    <agent id="a2" type="cognitif" etat="inactif"/>
+    <agent id="a3" type="hybride"/>
+  </agents>
+</simulation>

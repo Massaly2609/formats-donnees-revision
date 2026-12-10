@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cours xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="cours.xsd"
+       code="INF4123">
+  <intitule>Formats et manipulation de données</intitule>
+  <enseignant>Ibrahima DIOP</enseignant>
+  <credits>4</credits>
+</cours>

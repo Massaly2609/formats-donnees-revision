@@ -1,0 +1,10 @@
+<!ELEMENT catalogue (livre+)>
+<!-- un auteur minimum : auteur+ ; année obligatoire : annee sans ? -->
+<!ELEMENT livre (titre, auteur+, annee, editeur?)>
+<!-- ISBN obligatoire : #REQUIRED. Pas de type ID, car un ISBN commence par un chiffre -->
+<!ATTLIST livre isbn   CDATA        #REQUIRED
+                langue (fr | en | wo) "fr">
+<!ELEMENT titre (#PCDATA)>
+<!ELEMENT auteur (#PCDATA)>
+<!ELEMENT annee (#PCDATA)>
+<!ELEMENT editeur (#PCDATA)>
