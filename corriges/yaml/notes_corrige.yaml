@@ -1,0 +1,14 @@
+- prenom: Awa
+  nom: Sarr
+  dateNaiss: 2001-03-14
+  lieu: Kolda
+  notes: &notes_s1
+    - { matiere: POO, note: 12, coef: 2 }
+    - { matiere: GL, note: 15, coef: 4 }
+    - { matiere: IP, note: 18, coef: 8 }
+
+- prenom: Omar
+  nom: Ndour
+  dateNaiss: 2000-11-02
+  lieu: Thiès
+  notes: *notes_s1

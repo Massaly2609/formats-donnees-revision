@@ -23,6 +23,23 @@ function hlXml(src){
   return o+esc0(src.slice(last));
 }
 const hlCsv=src=>{const s=src.includes(';')?';':',';return src.split(s).map(esc0).join(`<span class="tk-b">${s}</span>`)};
+function hlJson(src){
+  return esc0(src).replace(/(&quot;|")((?:[^"\\\n]|\\.)*)"(\s*:)?|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|(\/\/[^\n]*)/g,(m,q,s,k,b,n,c)=>c?`<span class="tk-c">${c}</span>`:b?`<span class="tk-b">${b}</span>`:n?`<span class="tk-n">${n}</span>`:k?`<span class="tk-k">"${s}"</span>${k}`:`<span class="tk-s">"${s}"</span>`);
+}
+function hlYaml(src){
+  const val=t=>{
+    const c=/(^|\s)#.*$/.exec(t.replace(/"(?:[^"\\]|\\.)*"|'(?:[^']|'')*'/g,x=>'x'.repeat(x.length)));
+    const cut=c?c.index:t.length,v=t.slice(0,cut),com=t.slice(cut);
+    return esc0(v).replace(/(^|[\s,[{:])("(?:[^"\\]|\\.)*"|'(?:[^']|'')*')|(^|\s)(&amp;[\w]+|\*[\w]+|!{1,2}[\w<>:.,!]*|[|>]\s*$)|(^|[\s,[{:])(-?\d[\d_]*(?:\.\d+)?(?=$|[\s,\]}])|true|false|null|~)(?=$|[\s,\]}])/g,(m,a,s,b,r,d,n)=>s?`${a}<span class="tk-s">${s}</span>`:r?`${b}<span class="tk-b">${r}</span>`:`${d}<span class="tk-n">${n}</span>`)+(com?`<span class="tk-c">${esc0(com)}</span>`:'');
+  };
+  return src.split('\n').map(l=>{
+    if(/^(---|\.\.\.|%)/.test(l))return `<span class="tk-b">${esc0(l)}</span>`;
+    const m=/^([\s]*(?:-(?:\s+|$))*)(.*)$/.exec(l);
+    const lead=m[1].replace(/-/g,'<span class="tk-b">-</span>');
+    const k=/^((?:&\w+\s+)?)((?:"[^"]*"|[^\s#"'[{&*!|>][^#:"]*?)\s*:)(?=\s|$)(.*)$/.exec(m[2]);
+    return lead+(k?(k[1]?`<span class="tk-b">${esc0(k[1])}</span>`:'')+`<span class="tk-k">${esc0(k[2])}</span>${val(k[3])}`:val(m[2]));
+  }).join('\n');
+}
 function hlCode(src,lang){
   const com=lang==='python'?'#[^\\n]*':lang==='sql'?'--[^\\n]*':'\\/\\/[^\\n]*';
   const re=new RegExp(`(${com})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*')`,'g');
@@ -37,7 +54,7 @@ $$('script.src').forEach(s=>{
   const ind=ls.length?Math.min(...ls.map(l=>l.match(/^ */)[0].length)):0;
   if(ind>0)t=t.split('\n').map(l=>l.slice(ind)).join('\n');
   const lang=s.dataset.lang||'xml';
-  const html=lang==='xml'?hlXml(t):lang==='csv'?hlCsv(t):lang==='txt'?esc0(t):hlCode(t,lang);
+  const html=lang==='xml'?hlXml(t):lang==='csv'?hlCsv(t):lang==='json'?hlJson(t):lang==='yaml'?hlYaml(t):lang==='txt'?esc0(t):hlCode(t,lang);
   const w=document.createElement('div');w.className='cw';
   const f=s.dataset.file;const dl=f&&!FRAMED?`<a class="dl" href="corriges/${encodeURI(f)}" download>Télécharger</a>`:'';
   w.innerHTML=`<div class="cw-h"><span>${esc(s.dataset.cap||lang)}</span><span class="acts">${dl}<button class="copy" type="button">Copier</button></span></div><pre class="code">${html}</pre>`;
@@ -380,6 +397,65 @@ $$('#csvlab [data-tab]').forEach(b=>b.addEventListener('click',()=>{cTab=b.datas
 cIn.addEventListener('input',csvRun);cSep.addEventListener('change',csvRun);cRec.addEventListener('input',csvRun);
 cIn.value=CSVP[0][1];csvRun();
 
+/* ---------- vérificateur JSON et lecteur YAML (lecture : formats.js) ---------- */
+const TN={map:'objet',seq:'tableau',str:'chaîne',int:'entier',float:'flottant',bool:'booléen',null:'nul',date:'date'};
+const TNY=Object.assign({},TN,{map:'tableau associatif',seq:'liste'});
+function treeOf(nd,names){
+  const val=n=>n.t==='str'?`« ${n.v.replace(/\n/g,'↵').replace(/\t/g,'⇥').slice(0,90)}${n.v.length>90?'…':''} »`:n.t==='null'?'null':n.t==='float'&&Number.isInteger(n.v)&&Math.abs(n.v)<1e15?n.v.toFixed(1):n.v===Infinity?'+∞':n.v===-Infinity?'−∞':String(n.v);
+  const li=(lbl,n)=>{
+    const kids=n.t==='map'?FMT.pairs(n).map(x=>li(`<span class="t-el">${esc0(x[0])}</span>`,x[1])):n.t==='seq'?n.v.map((x,i)=>li(`<span class="t-at">[${i}]</span>`,x)):null;
+    const ref=(n.anc?` <span class="t-decl">ancre &amp;${esc0(n.anc)}</span>`:'')+(n.ali?` <span class="t-decl">alias *${esc0(n.ali)}</span>`:'')+(n.tag?` <span class="t-decl">tag ${esc0(n.tag)}</span>`:'');
+    const txt=kids?`<span class="t-co">${n.v.length?kids.length+(n.t==='map'?' clé(s)':' élément(s)'):'vide'}</span>`:`<span class="t-tx">${esc0(val(n))}</span>`;
+    const raw=n.note&&n.raw!==undefined&&n.t!=='str'&&n.raw!==''?` <span class="t-decl">écrit ${esc0(n.raw)} : ${esc0(n.note)}</span>`:n.note?` <span class="t-decl">${esc0(n.note)}</span>`:'';
+    return `<li>${lbl?lbl+' ':''}<span class="t-ns${kids?'':' none'}">${names[n.t]}</span> ${txt}${raw}${ref}${kids&&kids.length?`<ul>${kids.join('')}</ul>`:''}</li>`;
+  };
+  return `<ul class="tree">${li('',nd)}</ul>`;
+}
+const pl=(n,s)=>`<span><b>${n}</b> ${s}${n>1?'s':''}</span>`;
+function fmtErr(e,src,bad){
+  if(!e.line)return '<p class="verdict no">Analyse impossible</p>';
+  const L=(src.replace(/\r\n?/g,'\n').split('\n')[e.line-1]||'').replace(/\t/g,'⇥');
+  return `<p class="verdict no">${bad}</p><p style="margin:0 0 6px"><b>Ligne ${e.line}, colonne ${e.col} :</b> ${esc0(e.message)}</p><pre class="code err">${esc0(L)}\n${' '.repeat(Math.max(0,e.col-1))}^</pre>${e.hint?`<div class="hint">${esc0(e.hint)}</div>`:''}<p class="small muted" style="margin:8px 0 0">Le parseur s’arrête à la première erreur : corrige-la, la suivante apparaîtra.</p>`;
+}
+const warnHtml=ws=>ws.map(w=>`<div class="warn">Ligne ${w.line} : ${esc0(w.msg)}</div>`).join('');
+const preCode=h=>`<pre class="code" style="margin-top:8px;border-radius:8px">${h}</pre>`;
+function fmtTool(box,presets,run){
+  if(!box)return;
+  const ta=$('textarea',box),out=$('.out',box),seg=$('.seg',box);let tab='t';
+  seg.innerHTML=presets.map((p,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="${i===0}">${esc(p[0])}</button>`).join('');
+  const go=()=>{out.innerHTML=ta.value.trim()?run(ta.value,tab):'<p class="muted" style="margin:0">Écris un document ci-dessus.</p>'};
+  seg.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;ta.value=presets[+b.dataset.i][1];$$('[data-i]',seg).forEach(x=>x.setAttribute('aria-pressed',x===b));go()});
+  $$('[data-tab]',box).forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;$$('[data-tab]',box).forEach(x=>x.setAttribute('aria-pressed',x===b));go()}));
+  let tm;ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(go,250);$$('[data-i]',seg).forEach(b=>b.setAttribute('aria-pressed','false'))});
+  ta.value=presets[0][1];go();
+}
+fmtTool($('#jslab'),[
+ ['Le film du cours','{\n  "title": "The Social Network",\n  "year": 2010,\n  "oscar": false,\n  "director": { "last_name": "Fincher", "first_name": "David" },\n  "actors": [\n    { "first_name": "Jesse", "last_name": "Eisenberg" },\n    { "first_name": "Rooney", "last_name": "Mara" }\n  ]\n}'],
+ ['7 erreurs à trouver','{\n  "universite": { "sigle": "UASZ", ville: "Ziguinchor" },\n  "etudiants": [\n    { "matricule": "ET001", "nom": \'Diop\' },\n    { "matricule": "ET002" "nom": "Fall" }\n  ],\n  // les cours du semestre\n  "cours": [\n    { "code": "INF411", "credits": 04 },\n    { "code": "INF412", "credits": 5 },\n  ],\n  "inscriptions": [\n    { "etudiant": "ET001", "cours": "INF411", "validee": True }\n  ]\n}'],
+ ['Nombre ou chaîne ?','{\n  "annee": 2010,\n  "annee_texte": "2010",\n  "note": 15.5,\n  "admis": true,\n  "admis_texte": "true",\n  "rattrapage": null,\n  "date": "2026-10-05"\n}'],
+ ['Clé en double','{\n  "matricule": "ET001",\n  "note": 12,\n  "note": 15\n}'],
+ ['Résumé sur deux lignes','{\n  "title": "The Social Network",\n  "summary": "On a fall night in 2003,\nHarvard undergrad (...)"\n}']
+],(src,tab)=>{
+  let r;try{r=FMT.parseJson(src)}catch(e){return fmtErr(e,src,'JSON incorrect')}
+  const s=FMT.stats(r.root);
+  const h='<p class="verdict ok">JSON correct</p>'+warnHtml(r.warns)+`<div class="stats">${pl(s.obj,'objet')}<span><b>${s.arr}</b> tableau${s.arr>1?'x':''}</span><span><b>${s.pairs}</b> paire${s.pairs>1?'s':''} clé-valeur</span><span><b>${s.atom}</b> valeur${s.atom>1?'s':''} atomique${s.atom>1?'s':''}</span></div>`;
+  return h+(tab==='y'?preCode(hlYaml(FMT.toYaml(r.root))):tab==='m'?preCode(hlJson(FMT.toJson(r.root))):treeOf(r.root,TN));
+});
+fmtTool($('#ymlab'),[
+ ['Une liste et une map','nom: sushi\ndifficulte: difficile\ntemps de cuisson: 10\ningredients:\n  - riz\n  - vinaigre\n  - sucre\netapes:\n  - titre: Cuire le riz\n    minutes: 10\n  - titre: Rouler\n    minutes: 5'],
+ ['Les scalaires du cours','canonique:   12345\ndecimal:     +12_345\nsexagesimal: 3:25:45\noctal:       030071\nhexadecimal: 0x3039\nflottant:    1.23015e+3\ninfini:      -.inf\ndate:        2002-12-14\nnul:         ~\nvrai:        yes\nfaux:        off\nchaine:      "3"'],
+ ['Types surprises','pays: NO\ncode: 0123\nversion: 1.10\nduree: 12:30\ntelephone: "0123"   # guillemets : la chaîne est gardée'],
+ ['Ancres et alias','- &rob\n  nom: Robert\n  age: 55\n- &elo\n  nom: Elodie\n  age: 52\n- nom: Mickael\n  age: 31\n  parents:\n    - *rob\n    - *elo'],
+ ['Deux documents','---\npremier document\n...\n---\ndeuxième document\n...'],
+ ['Configuration à corriger','application:\n  nom:Gestion des notes\n\tversion: "1.0"\n  titre: UASZ : service pédagogique\n   port: 8080\n  langues: [fr, en\n']
+],(src,tab)=>{
+  let r;try{r=FMT.parseYaml(src)}catch(e){return fmtErr(e,src,'YAML incorrect')}
+  const n=r.docs.length;
+  return '<p class="verdict ok">YAML correct</p>'+warnHtml(r.warns)+(n>1?`<div class="stats"><span><b>${n}</b> documents dans ce fichier</span></div>`:'')+
+    r.docs.map((d,i)=>(n>1?`<p class="small" style="margin:8px 0 2px"><b>Document ${i+1}</b></p>`:'')+(tab==='j'?preCode(hlJson(FMT.toJson(d))):treeOf(d,TNY))).join('')+
+    (tab==='j'?(/\.(inf|nan)\b/i.test(src)?'<div class="warn">JSON ne connaît ni l’infini ni NaN : ils deviennent null.</div>':''):'<p class="small muted" style="margin:8px 0 0">Types de YAML 1.1, la version du cours.</p>');
+});
+
 /* ---------- chronomètre ---------- */
 let left=7200,tick=null;const chD=$('#ch-d'),chGo=$('#ch-go');
 const fmtT=s=>`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
@@ -402,13 +478,17 @@ const STEPS=[
  {id:'espaces',p:'cours',n:'5',t:'Espaces de noms',d:'45 min',s:'URI, xmlns, préfixe, espace par défaut, xmlns=""'},
  {id:'dtd',p:'cours',n:'6',t:'DTD et validation',d:'1 h 30',s:'ELEMENT, cardinalités, ATTLIST, entités, ID / IDREF'},
  {id:'schema',p:'cours',n:'7',t:'Schéma XML (XSD)',d:'1 h 30',s:'Types simples et complexes, facettes, sequence / choice'},
+ {id:'json',p:'cours',n:'8',t:'Le format JSON',d:'45 min',s:'Objets, tableaux, valeurs atomiques, erreurs fréquentes, JSON et XML'},
+ {id:'yaml',p:'cours',n:'9',t:'Introduction à YAML',d:'1 h',s:'Indentation, types devinés, listes, ancres et alias, tags'},
  {id:'td1',p:'td',n:'T1',t:'TD 1 · Syntaxe et DTD',d:'1 h 30',s:'Noms, document bien formé, MathML, glossaire, livre, espaces de noms, occurrences'},
  {id:'td2',p:'td',n:'T2',t:'TD 2 · Scène géométrique',d:'1 h',s:'Types des éléments et des attributs, schéma à plat, schéma en profondeur'},
  {id:'td3',p:'td',n:'T3',t:'TD 3 · XML, DTD et XSD',d:'2 h',s:'9 exercices : document, DTD, validation, schéma, assignation'},
+ {id:'td4',p:'td',n:'T4',t:'TD / TP 4 · JSON',d:'1 h 30',s:'Structure et typage, modélisation, JSON et XML, création, Python et Java'},
  {id:'tp-csv',p:'td',n:'P1',t:'TP CSV · PostgreSQL',d:'45 min',s:'Excel, CSV, PostgreSQL, Python et PHP, pas à pas'},
  {id:'tp-xml',p:'td',n:'P2',t:'Tes fichiers de TP XML',d:'30 min',s:'Chacun de tes fichiers passé au validateur'},
+ {id:'tp-json',p:'td',n:'P3',t:'Tes fichiers JSON et YAML',d:'45 min',s:'Tes huit fichiers relus, quatre exercices : magasin, notes, jointure, stock'},
  {id:'qcm',p:'train',n:'Q',t:'QCM blanc',d:'30 min',s:'Questions tirées au hasard, réponses expliquées, note sur 20'},
- {id:'sujet',p:'train',n:'S',t:'Sujet sur table',d:'2 h',s:'5 exercices notés sur 20, chronomètre, corrigé détaillé'},
+ {id:'sujet',p:'train',n:'S',t:'Sujet sur table',d:'2 h',s:'6 exercices notés sur 20, chronomètre, corrigé détaillé'},
  {id:'memo',p:'train',n:'M',t:'Fiche mémo',d:'15 min',s:'Tout le cours sur une page, à relire la veille'}
 ];
 const LEARN=STEPS.filter(s=>s.p);
@@ -444,7 +524,7 @@ side.innerHTML=`<ol><li><a href="#accueil" data-nav><span class="ck">A</span><sp
   Object.entries(PARTS).map(([p,lbl])=>`<h6>${esc(lbl)}</h6><ol>${LEARN.filter(s=>s.p===p).map(s=>`<li data-st="${s.id}"><a href="#${s.id}" data-nav><span class="ck">${esc(s.n)}</span><span>${esc(s.t)}</span><span class="dur">${esc(s.d)}</span></a></li>`).join('')}</ol>`).join('');
 const progEl=$('#prog');
 if(progEl)progEl.innerHTML=Object.entries(PARTS).map(([p,lbl])=>`<div class="prog-group"><h3><span class="pill">${esc(lbl)}</span></h3><div class="prog-grid">${LEARN.filter(s=>s.p===p).map(s=>`<a href="#${s.id}" data-st="${s.id}"><span class="ck">${esc(s.n)}</span><span>${esc(s.t)}</span><small>${esc(s.d)}</small></a>`).join('')}</div></div>`).join('');
-const nExo=$$('#v-td1 .exo[id],#v-td2 .exo[id^="td2-q"],#v-td3 .exo[id],#v-tp-csv .exo[id],#v-tp-xml .exo[id]').length;
+const nExo=$$('#v-td1 .exo[id],#v-td2 .exo[id^="td2-q"],#v-td3 .exo[id],#v-tp-csv .exo[id],#v-tp-xml .exo[id],#v-yaml .exo[id],#v-td4 .exo[id],#v-tp-json .exo[id]').length;
 if($('#n-exo'))$('#n-exo').textContent=nExo;
 if($('#n-q'))$('#n-q').textContent=Q.length;
 
@@ -483,7 +563,7 @@ function sRender(){
   const ws=norm(sIn.value).split(/\s+/).filter(Boolean);
   hits=ws.length?IDX.filter(x=>ws.every(w=>x.k.includes(w)||norm(x.t).includes(w))).slice(0,40):IDX.filter(x=>stepOf(x.id));
   sel=0;
-  sRes.innerHTML=hits.length?hits.map((x,i)=>`<li><a href="#${x.id}" class="${i===sel?'on':''}">${esc(x.t)}<small>${esc(x.c)}</small></a></li>`).join(''):`<li class="search-empty">Aucun résultat. Essaie un mot plus court : « DTD », « attribut », « patient ».</li>`;
+  sRes.innerHTML=hits.length?hits.map((x,i)=>`<li><a href="#${x.id}" class="${i===sel?'on':''}">${esc(x.t)}<small>${esc(x.c)}</small></a></li>`).join(''):`<li class="search-empty">Aucun résultat. Essaie un mot plus court : « DTD », « JSON », « patient ».</li>`;
 }
 function sOpen(){if(!dlg)return;sIn.value='';sRender();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}sIn.focus()}
 function sClose(){if(dlg&&dlg.open)dlg.close()}

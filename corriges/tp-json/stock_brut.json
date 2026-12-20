@@ -1,0 +1,5 @@
+[
+  { "Reference": "8", "libeleProduit": "Savon", "quantite": "4", "prixunitaire": "600", "dateExpiration": "30-05-2024" },
+  { "idDesignation": "9", "designation": "Huile 1 L", "quantite": "12", "prixunitaire": "1250", "dateExpiration": "30/12/2023" },
+  { "idDesignation": "10", "designation": "Bassine", "quantite": "3", "prixunitaire": "2000", "dateExpiration": "" }
+]

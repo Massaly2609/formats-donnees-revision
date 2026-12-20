@@ -2,13 +2,13 @@
 
 Site de révision du cours **Formats et manipulation de données** (Master 1 Informatique, UASZ).
 
-Le site est organisé en parcours de 15 étapes :
+Le site est organisé en parcours de 19 étapes :
 
 | Partie | Étapes |
 | --- | --- |
-| Le cours | Formats de données, CSV, introduction à XML, syntaxe, espaces de noms, DTD, schémas XML (XSD) |
-| TD et TP corrigés | TD 1, TD 2, TD 3, TP CSV (PostgreSQL, Python, PHP), relecture des fichiers de TP XML |
-| S'entraîner | QCM blanc (68 questions), sujet sur table chronométré, fiche mémo |
+| Le cours | Formats de données, CSV, introduction à XML, syntaxe, espaces de noms, DTD, schémas XML (XSD), JSON, YAML |
+| TD et TP corrigés | TD 1, TD 2, TD 3, TD / TP 4 (JSON, avec Python et Java), TP CSV (PostgreSQL, Python, PHP), relecture des fichiers de TP XML, JSON et YAML |
+| S'entraîner | QCM blanc (94 questions), sujet sur table chronométré, fiche mémo |
 
 Chaque exercice suit le même plan : l'énoncé, la méthode, puis la correction (fichiers complets et tests valide / invalide).
 
@@ -33,13 +33,17 @@ La progression (étapes cochées, meilleure note au QCM) est enregistrée dans l
 index.html              toutes les pages du site
 assets/css/style.css    le design
 assets/js/questions.js  la banque de questions du QCM
+assets/js/formats.js    les lecteurs JSON et YAML, avec messages en français
 assets/js/app.js        navigation, recherche (Ctrl K), outils, QCM, progression
 corriges/               les fichiers corrigés, téléchargeables depuis le site
   td1/ td2/ td3/          XML, DTD et XSD de chaque exercice
+  td4/                    JSON, JSON Schema, Python et Java de la fiche JSON
+  yaml/                   les fichiers YAML des exercices
   tp-csv/                 les fichiers CSV d'exemple du TP
+  tp-json/                JSON et Python des exercices tirés du TP
 ```
 
-Tous les fichiers de `corriges/` ont été vérifiés avec un validateur XML (lxml) : chaque document est valide pour sa DTD et pour son schéma.
+Les fichiers XML de `corriges/` ont été vérifiés avec un validateur (lxml) : chaque document est valide pour sa DTD et pour son schéma. Les fichiers JSON et YAML ont été relus par des parseurs (Node.js, SnakeYAML, ajv pour JSON Schema) et les programmes Python et Java ont été exécutés. Deux fichiers sont faux exprès, car ils servent d'énoncé : `td4/tp1/universite_erreurs.json` et `yaml/config_erreurs.yaml`.
 
 Pour valider un fichier toi-même :
 

@@ -1,0 +1,30 @@
+{
+  "etudiants": [
+    {
+      "matricule": "ET001",
+      "nom": "Diop",
+      "email": "amadou.diop@example.sn",
+      "inscriptions": [
+        {
+          "dateInscription": "2026-10-05",
+          "cours": { "code": "INF411", "intitule": "Formats de données", "credits": 4 }
+        },
+        {
+          "dateInscription": "2026-10-06",
+          "cours": { "code": "INF412", "intitule": "Bases de données avancées", "credits": 5 }
+        }
+      ]
+    },
+    {
+      "matricule": "ET002",
+      "nom": "Fall",
+      "email": "aissatou.fall@example.sn",
+      "inscriptions": [
+        {
+          "dateInscription": "2026-10-05",
+          "cours": { "code": "INF411", "intitule": "Formats de données", "credits": 4 }
+        }
+      ]
+    }
+  ]
+}

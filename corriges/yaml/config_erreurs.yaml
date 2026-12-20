@@ -1,0 +1,6 @@
+application:
+  nom:Gestion des notes
+	version: "1.0"
+  titre: UASZ : service pédagogique
+   port: 8080
+  langues: [fr, en

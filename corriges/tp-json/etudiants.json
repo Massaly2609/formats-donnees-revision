@@ -1,0 +1,5 @@
+[
+  { "matricule": "ET001", "nom": "DIOP", "prenom": "Amadou", "filiere": "Informatique" },
+  { "matricule": "ET002", "nom": "FALL", "prenom": "Aissatou", "filiere": "Informatique" },
+  { "matricule": "ET005", "nom": "BA", "prenom": "Ibrahima", "filiere": "Reseaux" }
+]

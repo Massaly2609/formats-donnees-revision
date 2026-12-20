@@ -1,0 +1,19 @@
+{
+  "magasin": {
+    "nom": "Mon Magasin",
+    "paniers": [
+      {
+        "id_panier": "P001",
+        "id_client": "C001",
+        "date_achat": "2024-06-01",
+        "statut": "En cours",
+        "produits": [
+          { "reference": "001", "nom": "Produit A", "quantite": 10, "prix": 15.5 },
+          { "reference": "002", "nom": "Produit B", "quantite": 5, "prix": 25.0 },
+          { "reference": "003", "nom": "Produit C", "quantite": 8, "prix": 12.0 }
+        ],
+        "total": { "montant": 376.0, "devise": "XOF" }
+      }
+    ]
+  }
+}

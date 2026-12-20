@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cahier de Formats et données</title>
-<meta name="description" content="Révision du cours Formats et manipulation de données (Master 1, UASZ) : CSV, XML, espaces de noms, DTD, XML Schema, TD et TP corrigés, QCM et sujet blanc.">
-<meta name="claude:search" content="Site de révision du cours Formats et manipulation de données (Master 1 Informatique, UASZ) organisé en parcours de 16 étapes : le cours réexpliqué (formats, CSV, introduction à XML, syntaxe, espaces de noms, DTD, schémas XSD), tous les TD et TP corrigés pas à pas avec méthode et fichiers validés (TD 1 syntaxe et DTD, TD 2 scène géométrique, TD 3 neuf exercices DTD et XSD, TP CSV PostgreSQL Python PHP, relecture des fichiers XML de l'étudiant), des outils interactifs (lecteur CSV, vérificateur XML, testeur de noms, testeur de modèles DTD), un QCM de 68 questions, un sujet sur table chronométré et une fiche mémo. Design marine et orange à ombres pleines, sommaire des étapes, recherche Ctrl K, progression enregistrée.">
+<meta name="description" content="Révision du cours Formats et manipulation de données (Master 1, UASZ) : CSV, XML, espaces de noms, DTD, XML Schema, JSON, YAML, TD et TP corrigés, QCM et sujet blanc.">
+<meta name="claude:search" content="Site de révision du cours Formats et manipulation de données (Master 1 Informatique, UASZ) organisé en parcours de 19 étapes : le cours réexpliqué (formats, CSV, introduction à XML, syntaxe, espaces de noms, DTD, schémas XSD, JSON, YAML), tous les TD et TP corrigés pas à pas avec méthode et fichiers validés (TD 1 syntaxe et DTD, TD 2 scène géométrique, TD 3 neuf exercices DTD et XSD, TD et TP 4 JSON avec Python et Java, TP CSV PostgreSQL Python PHP, relecture des fichiers XML, JSON et YAML de l'étudiant), des outils interactifs (lecteur CSV, vérificateur XML, testeur de noms, testeur de modèles DTD, vérificateur JSON, lecteur YAML), un QCM de 94 questions, un sujet sur table chronométré et une fiche mémo. Design marine et orange à ombres pleines, sommaire des étapes, recherche Ctrl K, progression enregistrée.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
   <button class="tb-btn" id="menu-btn" type="button" aria-controls="side" aria-label="Ouvrir le sommaire"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="t">Sommaire</span></button>
   <a class="brand" href="#accueil"><i>FD</i><span>Formats <em>&amp;</em> données</span></a>
   <span class="spacer"></span>
-  <div class="prog" title="Étapes terminées"><span class="prog-bar"><i id="prog-bar"></i></span><span id="prog-txt">0/15 étapes</span></div>
+  <div class="prog" title="Étapes terminées"><span class="prog-bar"><i id="prog-bar"></i></span><span id="prog-txt">0/19 étapes</span></div>
   <button class="tb-btn" id="search-btn" type="button" aria-label="Rechercher"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="t">Rechercher</span><kbd>Ctrl K</kbd></button>
   <button class="tb-btn" id="theme-btn" type="button" aria-label="Basculer entre thème clair et sombre"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </div></header>
@@ -36,15 +36,15 @@
     <div>
       <span class="kicker">Master 1 Informatique · UASZ · Pr Ibrahima DIOP</span>
       <h1>Prépare ton évaluation de <span class="hl">Formats et données.</span></h1>
-      <p class="lead">Du <b>CSV</b> aux <b>schémas XML</b> : le cours réexpliqué avec des exemples clairs, <b>tous les TD et TP corrigés</b> pas à pas, des outils pour manipuler, un QCM et un sujet blanc.</p>
+      <p class="lead">De <b>CSV</b> à <b>YAML</b>, en passant par <b>XML</b> et <b>JSON</b> : le cours réexpliqué avec des exemples clairs, <b>tous les TD et TP corrigés</b> pas à pas, des outils pour manipuler, un QCM et un sujet blanc.</p>
       <div class="cta">
         <a class="btn primary" href="#intro">Commencer le cours <span aria-hidden="true">→</span></a>
         <a class="btn" href="#qcm">Tester mon niveau</a>
       </div>
       <div class="tiles">
-        <div class="tile t1"><b>7</b><span>chapitres</span></div>
-        <div class="tile t2"><b id="n-exo">40</b><span>exercices corrigés</span></div>
-        <div class="tile t3"><b id="n-q">68</b><span>questions de QCM</span></div>
+        <div class="tile t1"><b>9</b><span>chapitres</span></div>
+        <div class="tile t2"><b id="n-exo">44</b><span>exercices corrigés</span></div>
+        <div class="tile t3"><b id="n-q">94</b><span>questions de QCM</span></div>
       </div>
     </div>
     <aside class="resume" id="resume" aria-label="Reprendre"></aside>
@@ -52,11 +52,11 @@
 
   <section class="band">
     <h2 id="accueil-comment">Comment ça marche</h2>
-    <p class="muted">Le site est un parcours de 15 étapes, après cet accueil. Le sommaire, à gauche (bouton « Sommaire » sur téléphone), montre où tu en es.</p>
+    <p class="muted">Le site est un parcours de 19 étapes, après cet accueil. Le sommaire, à gauche (bouton « Sommaire » sur téléphone), montre où tu en es.</p>
     <div class="how">
       <div><span class="n">1</span><h3>Lis l'étape</h3><p>Chaque chapitre commence par « En bref » : les objectifs et l'essentiel. Puis le cours réexpliqué, avec les pièges et ce que tu as fait en TP.</p></div>
       <div><span class="n">2</span><h3>Cherche, puis corrige</h3><p>Fais chaque exercice sur papier. Ouvre « Voir la correction » seulement après : méthode, fichiers corrigés, tests valide / invalide.</p></div>
-      <div><span class="n">3</span><h3>Teste-toi</h3><p>Un QCM à la fin de chaque chapitre, un QCM blanc noté sur 20 et un sujet sur table chronométré. Coche « J'ai compris » pour suivre ta progression.</p></div>
+      <div><span class="n">3</span><h3>Teste-toi</h3><p>Un QCM à la fin de chaque chapitre, un QCM blanc noté sur 20 et un sujet sur table chronométré. Coche « J'ai terminé cette étape » pour suivre ta progression.</p></div>
     </div>
   </section>
 
@@ -67,21 +67,23 @@
   </section>
 
   <section class="band">
-    <h2 id="accueil-seances">Plan de révision en 4 séances</h2>
+    <h2 id="accueil-seances">Plan de révision en 5 séances</h2>
     <div class="plan">
       <div><div class="when">Séance 1<span>≈ 1 h 30</span></div><div>Chapitres <a href="#intro">1</a>, <a href="#csv">2</a> et <a href="#xml">3</a>, puis le <a href="#tp-csv">TP CSV</a>. Retiens les définitions (interopérabilité, format, CSV), la frise SGML → XHTML et les qualités de XML.</div></div>
       <div><div class="when">Séance 2<span>≈ 2 h</span></div><div>Chapitres <a href="#syntaxe">4</a> et <a href="#espaces">5</a>, puis le <a href="#td1">TD 1</a>, exercices 1, 2, 3, 5 et 6. Corrige le document de la course à la main avant de le vérifier dans l'outil.</div></div>
       <div><div class="when">Séance 3<span>≈ 2 h 30</span></div><div>Chapitre <a href="#dtd">6</a>, le TD 1 (ex. 4 et 7) et la partie DTD du <a href="#td3">TD 3</a>. Remplis la grille des opérateurs d'occurrence sans regarder.</div></div>
-      <div><div class="when">Séance 4<span>≈ 3 h</span></div><div>Chapitre <a href="#schema">7</a>, le <a href="#td2">TD 2</a> et les schémas du TD 3, puis le <a href="#sujet">sujet sur table</a> en 2 h. La veille : <a href="#qcm">QCM blanc</a> et <a href="#memo">fiche mémo</a>.</div></div>
+      <div><div class="when">Séance 4<span>≈ 3 h</span></div><div>Chapitre <a href="#schema">7</a>, le <a href="#td2">TD 2</a> et les schémas du TD 3. Refais le tableau DTD ↔ XSD de la <a href="#memo">fiche mémo</a> de mémoire.</div></div>
+      <div><div class="when">Séance 5<span>≈ 3 h</span></div><div>Chapitres <a href="#json">8</a> et <a href="#yaml">9</a>, le <a href="#td4">TD / TP 4</a> sur JSON, puis la relecture de <a href="#tp-json">tes fichiers JSON et YAML</a>.</div></div>
+      <div><div class="when">La veille<span>≈ 3 h</span></div><div>Le <a href="#sujet">sujet sur table</a> en 2 h, le <a href="#qcm">QCM blanc</a> et la <a href="#memo">fiche mémo</a>.</div></div>
     </div>
   </section>
 
   <div class="box you"><span class="lbl">Ce que couvre ton dossier</span>
-    <p>Le plan du cours prévoit aussi le web sémantique (RDF, SPARQL, RDFS, OWL) et JSON / YAML, mais ton dossier ne contient pas encore ces supports : seules les définitions de JSON et YAML du chapitre 1 sont là. Ce site couvre tout ce qui a été fait. <b>Demande au professeur</b> si l'évaluation porte aussi sur ces parties.</p>
+    <p>Les 9 chapitres de ton dossier sont là, y compris JSON et YAML. Le plan du cours prévoit aussi le web sémantique (RDF, SPARQL, RDFS, OWL), mais ton dossier ne contient pas encore ces supports. <b>Demande au professeur</b> si l'évaluation porte sur cette partie.</p>
   </div>
 
   <div class="ctaband">
-    <div><h2>Prêt à tester ton niveau ?</h2><p>QCM blanc : questions tirées au hasard dans les 7 chapitres, réponses expliquées, note sur 20.</p></div>
+    <div><h2>Prêt à tester ton niveau ?</h2><p>QCM blanc : questions tirées au hasard dans les 9 chapitres, réponses expliquées, note sur 20.</p></div>
     <a class="btn primary" href="#qcm">Lancer le QCM <span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -111,14 +113,14 @@ ET002;FALL;Aissatou
 </etudiants>
 </script></div>
     <div><h5>JSON</h5><p>Des objets JavaScript : clés, valeurs, tableaux.</p>
-<script type="text/plain" class="src" data-lang="code" data-cap="etudiants.json">
+<script type="text/plain" class="src" data-lang="json" data-cap="etudiants.json">
 [
   {"matricule": "ET001", "nom": "DIOP", "prenom": "Amadou"},
   {"matricule": "ET002", "nom": "FALL", "prenom": "Aissatou"}
 ]
 </script></div>
     <div><h5>YAML</h5><p>La même chose par indentation, sans accolades.</p>
-<script type="text/plain" class="src" data-lang="txt" data-cap="etudiants.yaml">
+<script type="text/plain" class="src" data-lang="yaml" data-cap="etudiants.yaml">
 - matricule: ET001
   nom: DIOP
   prenom: Amadou
@@ -161,6 +163,7 @@ ET002;FALL;Aissatou
     <li>Les formats du web sémantique (20 h) : RDF, SPARQL, RDFS, OWL, schémas particuliers</li>
     <li>JSON et YAML (5 h)</li>
   </ol>
+  <p>Dans ce site : CSV au <a href="#csv">chapitre 2</a>, XML aux chapitres <a href="#xml">3</a> à <a href="#schema">7</a>, <a href="#json">JSON au chapitre 8</a> et <a href="#yaml">YAML au chapitre 9</a>.</p>
 
   <div class="quiz" data-ch="intro"></div>
 </section>
@@ -1027,6 +1030,604 @@ Ibrahima Diop<br/>
 
   <div class="apply"><h2 id="schema-appli">Exercices d'application</h2><ul><li><a href="#td2"><b>TD 2</b>Schéma à plat et en profondeur</a></li><li><a href="#td3"><b>TD 3</b>Les 9 schémas du TD 3</a></li><li><a href="#td3-ex4"><b>TD 3 · 4</b>Texte + attribut : simpleContent</a></li><li><a href="#td3-ex5"><b>TD 3 · 5</b>Restreindre avec un motif</a></li><li><a href="#tpxml-rapport"><b>TP</b>Les erreurs de rapport.xsd</a></li></ul></div>
   <div class="quiz" data-ch="schema"></div>
+</section>
+
+<section class="view" id="v-json" hidden>
+  <span class="kicker">Chapitre 8</span>
+  <h1>Le format JSON</h1>
+  <p class="lead">JSON écrit des données avec deux briques seulement : des <b>objets</b> (des paires clé-valeur) et des <b>tableaux</b> (des listes). C'est le format le plus utilisé pour échanger des données sur le web.</p>
+  <div class="brief"><div><h5>Objectifs</h5><ul><li>Distinguer valeur atomique et valeur complexe, objet et tableau.</li><li>Écrire un document JSON valide et corriger un document faux.</li><li>Comparer JSON et XML, avec des arguments.</li></ul></div><div><h5>L'essentiel</h5><p><code>{ }</code> contient des paires <code>"clé": valeur</code>, <code>[ ]</code> contient des valeurs. Guillemets doubles partout, pas de virgule finale, pas de commentaire.</p></div></div>
+
+  <div class="widget" id="jslab">
+    <div class="wlbl">Vérificateur JSON</div>
+    <p class="small muted">Choisis un modèle ou colle ton document. L'outil dit s'il est correct, explique l'erreur et dessine l'arbre avec le type de chaque valeur.</p>
+    <div class="seg" id="js-pre"></div>
+    <textarea id="js-in" spellcheck="false" aria-label="Document JSON"></textarea>
+    <div class="tabs" role="tablist"><button class="btn" type="button" data-tab="t" aria-pressed="true">Arbre et types</button><button class="btn" type="button" data-tab="y" aria-pressed="false">→ YAML</button><button class="btn" type="button" data-tab="m" aria-pressed="false">Bien indenté</button></div>
+    <div class="out" id="js-out"></div>
+  </div>
+
+  <h2>Définition et usages</h2>
+  <p><b>JSON</b> signifie <b>JavaScript Object Notation</b>. Extension : <code>.json</code>. À savoir du cours :</p>
+  <ul>
+    <li>créé au départ pour la <b>sérialisation</b> et l'<b>échange d'objets JavaScript</b> ;</li>
+    <li>langage pour l'échange de données <b>semi-structurées</b> (et éventuellement structurées) ;</li>
+    <li><b>format texte</b>, <b>indépendant du langage</b> de programmation qui le manipule ;</li>
+    <li>première utilisation : échanger des données sur le web, par exemple dans les applications <b>Ajax</b> ;</li>
+    <li>extension : sérialisation et <b>stockage</b> de données (bases de données documentaires).</li>
+  </ul>
+  <div class="tw"><table class="t stack"><thead><tr><th>Mot</th><th>Sens</th></tr></thead><tbody>
+    <tr><td data-l="Mot"><b>Sérialiser</b></td><td data-l="Sens">Transformer un objet en mémoire en texte, pour l'envoyer ou l'enregistrer.</td></tr>
+    <tr><td data-l="Mot"><b>Désérialiser</b> (parser)</td><td data-l="Sens">L'inverse : relire le texte pour retrouver l'objet.</td></tr>
+    <tr><td data-l="Mot"><b>Semi-structuré</b></td><td data-l="Sens">La structure est dans le document lui-même (les clés), sans schéma fixé d'avance. Deux objets d'une même liste peuvent avoir des clés différentes.</td></tr>
+  </tbody></table></div>
+
+  <h2>La brique de base : la paire clé-valeur</h2>
+<script type="text/plain" class="src" data-lang="json" data-cap="une paire" data-frag="1">
+"title": "The Social Network"
+</script>
+  <p>À gauche, la <b>clé</b> : toujours une chaîne entre guillemets doubles. Puis deux-points. À droite, la <b>valeur</b>, qui est soit <b>atomique</b>, soit <b>complexe</b>.</p>
+  <div class="tw"><table class="t stack"><thead><tr><th>Famille</th><th>Type</th><th>Exemple</th><th>À retenir</th></tr></thead><tbody>
+    <tr><td data-l="Famille"><b>Atomique</b></td><td data-l="Type">Chaîne</td><td data-l="Exemple"><code>"Fincher"</code></td><td data-l="À retenir">Guillemets doubles droits, jamais simples</td></tr>
+    <tr><td data-l="Famille"><b>Atomique</b></td><td data-l="Type">Nombre</td><td data-l="Exemple"><code>2010</code>, <code>15.5</code></td><td data-l="À retenir">Entier ou flottant, sans guillemets, avec un point</td></tr>
+    <tr><td data-l="Famille"><b>Atomique</b></td><td data-l="Type">Booléen</td><td data-l="Exemple"><code>true</code>, <code>false</code></td><td data-l="À retenir">En minuscules, sans guillemets</td></tr>
+    <tr><td data-l="Famille"><b>Atomique</b></td><td data-l="Type">Nul</td><td data-l="Exemple"><code>null</code></td><td data-l="À retenir">Absence de valeur. La diapo l'oublie, la norme le prévoit</td></tr>
+    <tr><td data-l="Famille"><b>Complexe</b></td><td data-l="Type">Objet</td><td data-l="Exemple"><code>{"nom": "Diop"}</code></td><td data-l="À retenir">Ensemble de paires ; une clé au plus une fois</td></tr>
+    <tr><td data-l="Famille"><b>Complexe</b></td><td data-l="Type">Tableau</td><td data-l="Exemple"><code>["fr", "wo"]</code></td><td data-l="À retenir">Liste ordonnée ; les types peuvent être mélangés</td></tr>
+  </tbody></table></div>
+  <div class="box trap"><span class="lbl">Les guillemets changent le type</span><p><code>2010</code> est un nombre, <code>"2010"</code> est une chaîne. <code>true</code> est un booléen, <code>"true"</code> est une chaîne. C'est une question de QCM classique. Et JSON n'a <b>pas de type date</b> : on écrit une chaîne, de préférence <code>"2026-10-05"</code>.</p></div>
+
+  <h2>Objet ou tableau ?</h2>
+  <div class="ns2">
+    <div><div class="pfx">{ } objet</div><p class="small">On cherche une valeur par son <b>nom</b> (la clé). Pour décrire <b>une</b> chose et ses caractéristiques.</p>
+<script type="text/plain" class="src" data-lang="json" data-cap="un réalisateur">
+{
+  "last_name": "Fincher",
+  "first_name": "David",
+  "birth_date": 1962
+}
+</script></div>
+    <div><div class="pfx">[ ] tableau</div><p class="small">On cherche une valeur par sa <b>position</b>, à partir de 0. Pour <b>plusieurs</b> choses de même nature.</p>
+<script type="text/plain" class="src" data-lang="json" data-cap="des acteurs">
+[
+  "Eisenberg",
+  "Mara",
+  "Garfield",
+  "Timberlake"
+]
+</script></div>
+  </div>
+  <div class="idea"><b>L'image :</b> un objet est une <b>fiche</b> avec des rubriques (nom, prénom, e-mail). Un tableau est une <b>pile</b> de fiches. Presque tous les documents JSON sont des piles de fiches qui contiennent d'autres piles.</div>
+  <p>L'<b>imbrication est sans limite</b> : tableaux de tableaux, tableaux d'objets qui contiennent eux-mêmes des tableaux, etc.</p>
+
+  <h2>Un document complet</h2>
+<script type="text/plain" class="src" data-lang="json" data-cap="film.json (l'exemple du cours)">
+{
+  "title": "The Social Network",
+  "summary": "On a fall night in 2003, Harvard undergrad and\nprogramming genius Mark Zuckerberg sits down (...)",
+  "year": 2010,
+  "oscar": false,
+  "director": { "last_name": "Fincher", "first_name": "David" },
+  "actors": [
+    { "first_name": "Jesse", "last_name": "Eisenberg" },
+    { "first_name": "Rooney", "last_name": "Mara" }
+  ]
+}
+</script>
+  <p>Pour lire une valeur, on descend dans l'arbre : une clé après un point, une position entre crochets.</p>
+  <div class="tw"><table class="t stack"><thead><tr><th>Chemin</th><th>Valeur</th><th>Type</th></tr></thead><tbody>
+    <tr><td data-l="Chemin"><code>film.year</code></td><td data-l="Valeur"><code>2010</code></td><td data-l="Type">nombre</td></tr>
+    <tr><td data-l="Chemin"><code>film.director.last_name</code></td><td data-l="Valeur"><code>"Fincher"</code></td><td data-l="Type">chaîne</td></tr>
+    <tr><td data-l="Chemin"><code>film.actors[0]</code></td><td data-l="Valeur">la fiche de Jesse Eisenberg</td><td data-l="Type">objet</td></tr>
+    <tr><td data-l="Chemin"><code>film.actors[1].first_name</code></td><td data-l="Valeur"><code>"Rooney"</code></td><td data-l="Type">chaîne</td></tr>
+  </tbody></table></div>
+  <div class="box trap"><span class="lbl">Deux précisions sur les diapos</span>
+    <ul>
+      <li>Le résumé du film y est écrit sur plusieurs lignes : recopié tel quel, il est <b>refusé</b>. Une chaîne JSON tient sur une seule ligne et le retour à la ligne s'écrit <code>\n</code>, comme ci-dessus.</li>
+      <li>« Un document est un objet » : c'est la définition du cours, donne-la. La norme actuelle (RFC 8259) accepte aussi un tableau à la racine, comme dans ton <code>etudiants.json</code>.</li>
+    </ul>
+  </div>
+
+  <h2>Les règles d'écriture</h2>
+  <p>Huit erreurs expliquent presque tous les messages de JSONLint. Charge « 7 erreurs à trouver » dans le vérificateur pour t'entraîner.</p>
+  <div class="tw"><table class="t stack"><thead><tr><th>Règle</th><th>Faux</th><th>Juste</th></tr></thead><tbody>
+    <tr><td data-l="Règle">Clés entre guillemets doubles</td><td data-l="Faux"><code>{nom: "Diop"}</code></td><td data-l="Juste"><code>{"nom": "Diop"}</code></td></tr>
+    <tr><td data-l="Règle">Chaînes entre guillemets doubles</td><td data-l="Faux"><code>'Diop'</code></td><td data-l="Juste"><code>"Diop"</code></td></tr>
+    <tr><td data-l="Règle">Une virgule entre deux éléments</td><td data-l="Faux"><code>{"a": 1 "b": 2}</code></td><td data-l="Juste"><code>{"a": 1, "b": 2}</code></td></tr>
+    <tr><td data-l="Règle">Aucune virgule après le dernier</td><td data-l="Faux"><code>[1, 2, ]</code></td><td data-l="Juste"><code>[1, 2]</code></td></tr>
+    <tr><td data-l="Règle">Pas de commentaire</td><td data-l="Faux"><code>// les cours</code></td><td data-l="Juste">une clé <code>"_note"</code>, ou rien</td></tr>
+    <tr><td data-l="Règle">Mots en minuscules</td><td data-l="Faux"><code>True</code>, <code>None</code></td><td data-l="Juste"><code>true</code>, <code>null</code></td></tr>
+    <tr><td data-l="Règle">Nombre sans 0 inutile, avec un point</td><td data-l="Faux"><code>04</code>, <code>15,5</code></td><td data-l="Juste"><code>4</code>, <code>15.5</code></td></tr>
+    <tr><td data-l="Règle">Caractères spéciaux échappés</td><td data-l="Faux"><code>"C:\temp\données"</code></td><td data-l="Juste"><code>"C:\\temp\\données"</code></td></tr>
+  </tbody></table></div>
+  <p>Échappements permis : <code>\"</code> <code>\\</code> <code>\/</code> <code>\b</code> <code>\f</code> <code>\n</code> <code>\r</code> <code>\t</code> et <code>\uXXXX</code> (par exemple <code>\u00e9</code> pour é).</p>
+  <div class="box trap"><span class="lbl">Deux fois la même clé</span><p>Le cours dit : dans un objet, <b>une clé apparaît au plus une fois</b>. Pourtant, <code>{"note": 12, "note": 15}</code> ne provoque pas d'erreur dans la plupart des parseurs : ils gardent la <b>dernière</b> valeur (15) et perdent la première sans prévenir. C'est pire qu'une erreur, car tu ne vois rien. Le vérificateur ci-dessus te le signale.</p></div>
+
+  <h2>JSON et XML</h2>
+  <p>La même information dans les deux formats :</p>
+  <div class="files">
+<script type="text/plain" class="src" data-lang="json" data-cap="cours.json" data-file="td4/ex3/cours.json">
+{
+  "code": "INF411",
+  "intitule": "Formats de données",
+  "credits": 4,
+  "obligatoire": true,
+  "seances": ["lundi", "jeudi"]
+}
+</script>
+<script type="text/plain" class="src" data-lang="xml" data-cap="cours.xml" data-file="td4/ex3/cours.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<cours code="INF411">
+  <intitule>Formats de données</intitule>
+  <credits>4</credits>
+  <obligatoire>true</obligatoire>
+  <seances>
+    <seance>lundi</seance>
+    <seance>jeudi</seance>
+  </seances>
+</cours>
+</script>
+  </div>
+  <div class="tw"><table class="t stack"><thead><tr><th>Critère</th><th>JSON</th><th>XML</th></tr></thead><tbody>
+    <tr><td data-l="Critère"><b>Taille</b> (cet exemple)</td><td data-l="JSON">131 octets</td><td data-l="XML">248 octets : chaque nom est écrit deux fois</td></tr>
+    <tr><td data-l="Critère"><b>Types</b></td><td data-l="JSON">Nombre, booléen, chaîne, nul : reconnus à l'écriture</td><td data-l="XML">Tout est texte ; les types viennent du schéma</td></tr>
+    <tr><td data-l="Critère"><b>Listes</b></td><td data-l="JSON">Oui, <code>[ ]</code></td><td data-l="XML">Non : on répète un élément</td></tr>
+    <tr><td data-l="Critère"><b>Attributs, commentaires, espaces de noms</b></td><td data-l="JSON">Non</td><td data-l="XML">Oui</td></tr>
+    <tr><td data-l="Critère"><b>Texte balisé</b> (un mot en gras dans une phrase)</td><td data-l="JSON">Très malcommode</td><td data-l="XML">Naturel : contenu mixte</td></tr>
+    <tr><td data-l="Critère"><b>Schéma</b></td><td data-l="JSON">Rien dans le format ; JSON Schema à côté</td><td data-l="XML">DTD et XML Schema, normes du W3C</td></tr>
+    <tr><td data-l="Critère"><b>Requêtes</b></td><td data-l="JSON">Rien dans le format</td><td data-l="XML">XPath, XQuery</td></tr>
+    <tr><td data-l="Critère"><b>Lecture par programme</b></td><td data-l="JSON">Directe : devient un objet et des listes</td><td data-l="XML">Par un arbre DOM ou un lecteur SAX</td></tr>
+  </tbody></table></div>
+  <div class="box tip"><span class="lbl">Ce que dit le cours, et ce qui a changé</span>
+    <ul>
+      <li>Réponse attendue : JSON est <b>plus léger et plus intuitif</b> que XML, <b>facile à parser</b> dans n'importe quel langage, mais n'a <b>pas (encore) de langage de schéma</b> ni <b>de langage de requête</b> associé.</li>
+      <li>Pour aller plus loin : <b>JSON Schema</b> (json-schema.org, cité dans la dernière diapo) est aujourd'hui très utilisé, et <b>JSONPath</b> est une norme depuis 2024 (RFC 9535). Ils restent <b>à part</b> : un document JSON ne désigne pas lui-même son schéma comme le fait <code>&lt;!DOCTYPE&gt;</code>.</li>
+    </ul>
+  </div>
+
+  <h2>Vérifier la structure : JSON Schema</h2>
+  <p>Un document peut être bien écrit et pourtant incomplet : un e-mail oublié, un nombre entre guillemets. Comme en XML, il faut distinguer <b>syntaxe correcte</b> et <b>conforme à un modèle</b>. Le modèle s'écrit lui-même en JSON :</p>
+  <div class="files">
+<script type="text/plain" class="src" data-lang="json" data-cap="cours.schema.json" data-test="schema">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["code", "credits"],
+  "properties": {
+    "code":    { "type": "string", "pattern": "^INF[0-9]{3}$" },
+    "credits": { "type": "integer", "minimum": 1 },
+    "seances": { "type": "array", "items": { "type": "string" } }
+  }
+}
+</script>
+<script type="text/plain" class="src" data-lang="json" data-cap="conforme" data-test="ok">
+{ "code": "INF411", "credits": 4, "seances": ["lundi", "jeudi"] }
+</script>
+<script type="text/plain" class="src" data-lang="json" data-cap="non conforme" data-test="ko">
+{ "code": "411", "credits": "4" }
+</script>
+  </div>
+  <p>Le dernier document est du JSON correct, mais il est refusé par le schéma pour deux raisons : <code>code</code> ne suit pas le motif, et <code>credits</code> est une chaîne au lieu d'un entier.</p>
+  <div class="tw"><table class="t stack"><thead><tr><th>Besoin</th><th>XML Schema</th><th>JSON Schema</th></tr></thead><tbody>
+    <tr><td data-l="Besoin">Type entier</td><td data-l="XSD"><code>type="xs:integer"</code></td><td data-l="JSON Schema"><code>"type": "integer"</code></td></tr>
+    <tr><td data-l="Besoin">Obligatoire</td><td data-l="XSD"><code>minOccurs="1"</code>, <code>use="required"</code></td><td data-l="JSON Schema"><code>"required": ["code"]</code></td></tr>
+    <tr><td data-l="Besoin">Motif</td><td data-l="XSD"><code>xs:pattern</code></td><td data-l="JSON Schema"><code>"pattern"</code></td></tr>
+    <tr><td data-l="Besoin">Liste de valeurs permises</td><td data-l="XSD"><code>xs:enumeration</code></td><td data-l="JSON Schema"><code>"enum": ["A", "B"]</code></td></tr>
+    <tr><td data-l="Besoin">Répétition</td><td data-l="XSD"><code>maxOccurs="unbounded"</code></td><td data-l="JSON Schema"><code>"type": "array"</code> et <code>"items"</code></td></tr>
+  </tbody></table></div>
+
+  <h2>Lire et écrire du JSON par programme</h2>
+  <p>Deux opérations à connaître, avec leurs noms dans chaque langage :</p>
+  <div class="tw"><table class="t stack"><thead><tr><th>Langage</th><th>Texte → objet</th><th>Objet → texte</th></tr></thead><tbody>
+    <tr><td data-l="Langage"><b>JavaScript</b></td><td data-l="Texte → objet"><code>JSON.parse(texte)</code></td><td data-l="Objet → texte"><code>JSON.stringify(objet)</code></td></tr>
+    <tr><td data-l="Langage"><b>Python</b></td><td data-l="Texte → objet"><code>json.loads(texte)</code>, <code>json.load(fichier)</code></td><td data-l="Objet → texte"><code>json.dumps(objet)</code>, <code>json.dump(objet, fichier)</code></td></tr>
+    <tr><td data-l="Langage"><b>Java</b> (Jackson)</td><td data-l="Texte → objet"><code>mapper.readTree(fichier)</code></td><td data-l="Objet → texte"><code>mapper.writeValue(fichier, objet)</code></td></tr>
+    <tr><td data-l="Langage"><b>PHP</b></td><td data-l="Texte → objet"><code>json_decode($texte, true)</code></td><td data-l="Objet → texte"><code>json_encode($tableau)</code></td></tr>
+  </tbody></table></div>
+<script type="text/plain" class="src" data-lang="python" data-cap="lire, modifier, réécrire" data-run="json">
+import json
+
+texte = '{"title": "The Social Network", "year": 2010, "oscar": false, "note": null}'
+film = json.loads(texte)               # texte -> dictionnaire
+print(film["year"] + 1)                # 2011 : c'est bien un nombre
+print(film["oscar"], film["note"])     # False None
+film["actors"] = ["Eisenberg", "Mara"]
+print(json.dumps(film, indent=2, ensure_ascii=False))   # dictionnaire -> texte
+</script>
+  <div class="tw"><table class="t stack"><thead><tr><th>JSON</th><th>Python</th><th>Java</th></tr></thead><tbody>
+    <tr><td data-l="JSON">objet <code>{ }</code></td><td data-l="Python"><code>dict</code></td><td data-l="Java"><code>Map</code> ou une classe</td></tr>
+    <tr><td data-l="JSON">tableau <code>[ ]</code></td><td data-l="Python"><code>list</code></td><td data-l="Java"><code>List</code></td></tr>
+    <tr><td data-l="JSON"><code>true</code> / <code>false</code></td><td data-l="Python"><code>True</code> / <code>False</code></td><td data-l="Java"><code>boolean</code></td></tr>
+    <tr><td data-l="JSON"><code>null</code></td><td data-l="Python"><code>None</code></td><td data-l="Java"><code>null</code></td></tr>
+    <tr><td data-l="JSON">nombre</td><td data-l="Python"><code>int</code>, <code>float</code></td><td data-l="Java"><code>int</code>, <code>double</code>…</td></tr>
+  </tbody></table></div>
+  <div class="box trap"><span class="lbl">Un dictionnaire Python n'est pas du JSON</span><p><code>print(film)</code> affiche <code>{'title': …, 'oscar': False}</code> : guillemets simples et <code>False</code> en majuscule. Ce texte n'est pas du JSON. Il faut passer par <code>json.dumps()</code>. Et sans <code>ensure_ascii=False</code>, « é » devient <code>\u00e9</code> : c'est correct, mais moins lisible.</p></div>
+
+  <div class="apply"><h2 id="json-appli">Exercices d'application</h2><ul><li><a href="#td4"><b>TD 4</b>Toute la fiche JSON corrigée</a></li><li><a href="#td4-tp1"><b>TP</b>Créer et valider un document</a></li><li><a href="#td4-tp2"><b>TP</b>Manipuler en Python et en Java</a></li><li><a href="#tp-json"><b>TP</b>Tes fichiers JSON et YAML relus</a></li></ul></div>
+  <div class="quiz" data-ch="json"></div>
+</section>
+
+<section class="view" id="v-yaml" hidden>
+  <span class="kicker">Chapitre 9</span>
+  <h1>Introduction à YAML</h1>
+  <p class="lead">YAML écrit les mêmes données que JSON, mais avec des <b>retours à la ligne et des espaces</b> au lieu des accolades. Il est fait pour être lu et modifié par des humains.</p>
+  <div class="brief"><div><h5>Objectifs</h5><ul><li>Écrire scalaires, listes et tableaux associatifs, en bloc et en flux.</li><li>Prévoir le type que YAML donne à une valeur.</li><li>Utiliser ancres et alias, et comparer YAML à JSON et à XML.</li></ul></div><div><h5>L'essentiel</h5><p>Un tiret par élément de liste, <code>clé: valeur</code> avec une espace après les deux-points, l'indentation pour la hiérarchie, <b>jamais de tabulation</b>.</p></div></div>
+
+  <div class="widget" id="ymlab">
+    <div class="wlbl">Lecteur YAML</div>
+    <p class="small muted">Choisis un modèle ou écris le tien. L'outil montre le type reconnu pour chaque valeur, explique les erreurs et traduit en JSON.</p>
+    <div class="seg" id="ym-pre"></div>
+    <textarea id="ym-in" spellcheck="false" aria-label="Document YAML"></textarea>
+    <div class="tabs" role="tablist"><button class="btn" type="button" data-tab="t" aria-pressed="true">Types reconnus</button><button class="btn" type="button" data-tab="j" aria-pressed="false">→ JSON</button></div>
+    <div class="out" id="ym-out"></div>
+  </div>
+
+  <h2>Qu'est-ce que YAML ?</h2>
+  <p>Le nom veut dire <b>« YAML Ain't Markup Language »</b> : YAML n'est pas un langage de balises. C'est un <b>langage de sérialisation de données conçu pour être lisible par des humains</b> et pour bien travailler avec les langages de programmation modernes. Extensions : <code>.yaml</code> ou <code>.yml</code>.</p>
+  <div class="ns2">
+    <div><div class="pfx">JSON</div>
+<script type="text/plain" class="src" data-lang="json" data-cap="etudiant.json" data-pair="a">
+[
+  {
+    "matricule": "ET001",
+    "nom": "DIOP",
+    "notes": [
+      { "matiere": "Programmation", "note": 15.5 },
+      { "matiere": "Base de données", "note": 14.0 }
+    ]
+  }
+]
+</script></div>
+    <div><div class="pfx">YAML</div>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="etudiant.yaml" data-pair="a">
+- matricule: ET001
+  nom: DIOP
+  notes:
+    - matiere: Programmation
+      note: 15.5
+    - matiere: Base de données
+      note: 14.0
+</script></div>
+  </div>
+  <div class="idea"><b>Comment passer de l'un à l'autre ?</b> Chaque <code>{ }</code> devient des lignes <code>clé: valeur</code> alignées. Chaque <code>[ ]</code> devient des lignes qui commencent par un tiret. Chaque niveau d'imbrication devient un décalage vers la droite. Les virgules et presque tous les guillemets disparaissent.</div>
+
+  <h2>Les quatre règles d'écriture</h2>
+  <div class="tw"><table class="t stack"><thead><tr><th>Règle</th><th>Faux</th><th>Juste</th></tr></thead><tbody>
+    <tr><td data-l="Règle"><b>1.</b> Une espace après <code>:</code> et après <code>-</code></td><td data-l="Faux"><code>nom:Diop</code></td><td data-l="Juste"><code>nom: Diop</code></td></tr>
+    <tr><td data-l="Règle"><b>2.</b> L'indentation donne la hiérarchie : même niveau = même colonne</td><td data-l="Faux">une clé décalée d'une espace</td><td data-l="Juste">toutes les clés d'un objet alignées</td></tr>
+    <tr><td data-l="Règle"><b>3.</b> Les <b>tabulations sont strictement interdites</b> pour indenter</td><td data-l="Faux">touche Tab</td><td data-l="Juste">2 espaces par niveau</td></tr>
+    <tr><td data-l="Règle"><b>4.</b> Un texte qui contient <code>: </code> ou <code> #</code> se met entre guillemets</td><td data-l="Faux"><code>titre: JSON : le guide</code></td><td data-l="Juste"><code>titre: "JSON : le guide"</code></td></tr>
+  </tbody></table></div>
+  <div class="box trap"><span class="lbl">La règle la plus citée</span><p>Le cours insiste : l'interdiction des tabulations est « source de nombreuses erreurs ». Règle ton éditeur pour qu'il remplace la tabulation par des espaces. Sur une copie, aligne soigneusement : une clé mal alignée change la structure.</p></div>
+
+  <h2>Les scalaires : YAML devine le type</h2>
+  <p>Un <b>scalaire</b> est une valeur simple, ni liste ni tableau associatif. On n'écrit pas son type : YAML le <b>déduit de la forme</b>. <code>3</code> est un entier ; pour en faire une chaîne, on l'entoure de guillemets : <code>"3"</code>.</p>
+  <div class="tw"><table class="t stack"><thead><tr><th>Type</th><th>Écritures reconnues</th><th>Valeur lue</th></tr></thead><tbody>
+    <tr><td data-l="Type"><b>Chaîne</b></td><td data-l="Écritures"><code>croissants</code>, <code>"3"</code>, <code>'texte'</code></td><td data-l="Valeur">le texte</td></tr>
+    <tr><td data-l="Type"><b>Entier</b></td><td data-l="Écritures"><code>12345</code>, <code>+12_345</code>, <code>3:25:45</code>, <code>030071</code>, <code>0x3039</code></td><td data-l="Valeur">12345, dans les cinq cas</td></tr>
+    <tr><td data-l="Type"><b>Flottant</b></td><td data-l="Écritures"><code>1.23015e+3</code>, <code>12.3015e+02</code>, <code>20:30.15</code>, <code>1_230.15</code></td><td data-l="Valeur">1230.15, dans les quatre cas</td></tr>
+    <tr><td data-l="Type"><b>Infini, non-nombre</b></td><td data-l="Écritures"><code>.inf</code>, <code>-.inf</code>, <code>.NaN</code></td><td data-l="Valeur">∞, −∞, « pas un nombre »</td></tr>
+    <tr><td data-l="Type"><b>Date</b></td><td data-l="Écritures"><code>2002-12-14</code>, <code>2001-12-15T02:59:43.1Z</code></td><td data-l="Valeur">une date, ou une date et une heure</td></tr>
+    <tr><td data-l="Type"><b>Booléen</b></td><td data-l="Écritures"><code>true</code>, <code>yes</code>, <code>on</code> / <code>false</code>, <code>no</code>, <code>off</code></td><td data-l="Valeur">vrai / faux</td></tr>
+    <tr><td data-l="Type"><b>Nul</b></td><td data-l="Écritures"><code>null</code>, <code>~</code>, ou rien</td><td data-l="Valeur">absence de valeur</td></tr>
+  </tbody></table></div>
+  <p><b>D'où vient 12345 ?</b> <code>3:25:45</code> est en base 60 : 3 × 3600 + 25 × 60 + 45 = 12345. <code>030071</code> commence par 0 : c'est de l'octal. <code>0x3039</code> est de l'hexadécimal.</p>
+
+  <h3>Les guillemets</h3>
+  <div class="tw"><table class="t stack"><thead><tr><th>Écriture</th><th>Résultat</th><th>Règle</th></tr></thead><tbody>
+    <tr><td data-l="Écriture"><code>"Guillemets doubles\t"</code></td><td data-l="Résultat">le texte puis une vraie tabulation</td><td data-l="Règle">Les guillemets doubles <b>gèrent</b> les échappements : <code>\t</code>, <code>\n</code>, <code>\xNN</code> (8 bits), <code>\uNNNN</code> (16 bits), <code>\UNNNNNNNN</code> (32 bits)</td></tr>
+    <tr><td data-l="Écriture"><code>'Guillemets simples\t'</code></td><td data-l="Résultat">le texte puis les deux caractères <code>\</code> et <code>t</code></td><td data-l="Règle">Les guillemets simples <b>ne gèrent pas</b> les échappements : tout est littéral</td></tr>
+  </tbody></table></div>
+  <p>Une chaîne écrite sur plusieurs lignes est <b>repliée</b> : chaque retour à la ligne devient une espace, comme en HTML.</p>
+  <div class="ns2">
+    <div><div class="pfx">On écrit</div>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="repli" data-expect="[&quot;Chaîne sur une ligne&quot;]">
+- Chaîne sur
+  une ligne
+</script></div>
+    <div><div class="pfx">On obtient</div>
+<script type="text/plain" class="src" data-lang="json" data-cap="résultat">
+["Chaîne sur une ligne"]
+</script></div>
+  </div>
+  <div class="box tip"><span class="lbl">Pour aller plus loin : garder les retours à la ligne</span>
+    <p>Ton cours ne parle pas de ces deux signes, mais tu les verras partout dans les fichiers de configuration. <code>|</code> garde les retours à la ligne ; <code>&gt;</code> les remplace par des espaces.</p>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="blocs de texte" data-expect="{&quot;script&quot;:&quot;npm install\nnpm test\n&quot;,&quot;resume&quot;:&quot;Une seule ligne au final.\n&quot;}">
+script: |
+  npm install
+  npm test
+resume: >
+  Une seule ligne
+  au final.
+</script>
+  </div>
+
+  <div class="box trap"><span class="lbl">Les types surprises</span>
+    <p>YAML devine, et il se trompe parfois sur ton intention. Essaie « Types surprises » dans le lecteur.</p>
+    <ul>
+      <li><code>pays: NO</code> (Norvège) devient <b>faux</b>, car <code>no</code> est un booléen.</li>
+      <li><code>code: 0123</code> devient <b>83</b>, car le 0 initial signifie octal.</li>
+      <li><code>version: 1.10</code> devient <b>1.1</b> : un flottant ne garde pas le zéro final.</li>
+      <li><code>duree: 12:30</code> devient <b>750</b> : base 60.</li>
+    </ul>
+    <p>Remède : des guillemets dès que la valeur est un code, un numéro de téléphone ou une version. Ces règles sont celles de <b>YAML 1.1</b>, la version de ton cours (et de PyYAML). En YAML 1.2, seuls <code>true</code> et <code>false</code> sont des booléens, et la base 60 a disparu.</p>
+  </div>
+
+  <h2>Les collections</h2>
+  <p>YAML connaît deux types de collections : les <b>listes</b> (ordonnées, doublons permis) et les <b>tableaux associatifs</b> (aussi appelés Map ou dictionnaires). Chacune a deux notations.</p>
+  <div class="tw"><table class="t stack"><thead><tr><th>Collection</th><th>Notation en bloc</th><th>Notation en flux</th><th>Équivalent JSON</th></tr></thead><tbody>
+    <tr><td data-l="Collection"><b>Liste</b></td><td data-l="En bloc"><code>- croissants</code><br><code>- jambon</code></td><td data-l="En flux"><code>[croissants, jambon]</code></td><td data-l="JSON"><code>["croissants", "jambon"]</code></td></tr>
+    <tr><td data-l="Collection"><b>Tableau associatif</b></td><td data-l="En bloc"><code>croissants: 2</code><br><code>jambon: 0</code></td><td data-l="En flux"><code>{ croissants: 2, jambon: 0 }</code></td><td data-l="JSON"><code>{"croissants": 2, "jambon": 0}</code></td></tr>
+  </tbody></table></div>
+  <p>On les combine librement, et on peut mélanger bloc et flux :</p>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="recette.yaml" data-expect="{&quot;nom&quot;:&quot;sushi&quot;,&quot;difficulte&quot;:&quot;difficile&quot;,&quot;temps de cuisson&quot;:10,&quot;ingredients&quot;:[&quot;riz&quot;,&quot;vinaigre&quot;,&quot;sucre&quot;],&quot;etapes&quot;:[{&quot;titre&quot;:&quot;Cuire le riz&quot;,&quot;minutes&quot;:10},{&quot;titre&quot;:&quot;Rouler&quot;,&quot;minutes&quot;:5}]}">
+nom: sushi
+difficulte: difficile
+temps de cuisson: 10              # une clé peut contenir des espaces
+ingredients: [riz, vinaigre, sucre]
+etapes:
+  - titre: Cuire le riz           # le tiret ouvre un élément de la liste…
+    minutes: 10                   # …et ses autres clés s'alignent sur « titre »
+  - titre: Rouler
+    minutes: 5
+</script>
+
+  <h2>Commentaires et documents multiples</h2>
+  <ul>
+    <li>Un <b>commentaire</b> commence par <code>#</code> et va jusqu'à la fin de la ligne. C'est un avantage sur JSON. Le programme qui lit le fichier n'y a normalement pas accès : n'y mets pas d'information utile.</li>
+    <li>Un fichier peut contenir <b>plusieurs documents</b> : chacun commence par <code>---</code> et se termine par <code>...</code> (trois points, facultatifs si un autre document suit).</li>
+  </ul>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="deux documents dans un fichier" data-docs="2">
+---
+premier document
+...
+---
+deuxième document
+...
+</script>
+  <p>Par défaut, un parseur attend <b>un seul</b> document et signale une erreur s'il en trouve plusieurs : il faut une fonction dédiée, <code>yaml.load_all()</code> en Python.</p>
+
+  <h2>Références : ancres et alias</h2>
+  <p>Pour ne pas recopier une valeur, on la nomme une fois et on y renvoie ensuite. Le cours compare ces références aux <b>pointeurs</b>.</p>
+  <ul>
+    <li><code>&amp;nom</code> pose une <b>ancre</b> (esperluette) sur une valeur ;</li>
+    <li><code>*nom</code> est un <b>alias</b> (astérisque) : il reprend la valeur de l'ancre.</li>
+  </ul>
+  <div class="files">
+<script type="text/plain" class="src" data-lang="yaml" data-cap="famille.yaml" data-pair="b">
+- &rob
+  nom: Robert
+  age: 55
+- &elo
+  nom: Elodie
+  age: 52
+- nom: Mickael
+  age: 31
+  parents:
+    - *rob
+    - *elo
+</script>
+<script type="text/plain" class="src" data-lang="json" data-cap="une fois lu" data-pair="b">
+[
+  { "nom": "Robert", "age": 55 },
+  { "nom": "Elodie", "age": 52 },
+  {
+    "nom": "Mickael",
+    "age": 31,
+    "parents": [
+      { "nom": "Robert", "age": 55 },
+      { "nom": "Elodie", "age": 52 }
+    ]
+  }
+]
+</script>
+  </div>
+  <div class="box trap"><span class="lbl">Alias sans ancre</span><p>Un alias doit pointer vers une ancre déclarée <b>avant</b> lui, dans le même document. Un fichier qui contient seulement <code>*foo</code> provoque une erreur de parsing : c'est l'exemple du cours.</p></div>
+
+  <h2>Tags et directives</h2>
+  <p>Un <b>tag</b> indique le type d'une donnée. On s'en passe en général, puisque le type est deviné, mais il permet de le <b>forcer</b>. Les tags par défaut commencent par <code>!!</code>.</p>
+  <div class="tw"><table class="t stack"><thead><tr><th>Tag</th><th>Type</th><th>Exemple</th></tr></thead><tbody>
+    <tr><td data-l="Tag"><code>!!null</code> <code>!!int</code> <code>!!float</code></td><td data-l="Type">nul, entier, flottant</td><td data-l="Exemple"><code>!!float 2</code> → 2.0</td></tr>
+    <tr><td data-l="Tag"><code>!!str</code> <code>!!bool</code></td><td data-l="Type">chaîne, booléen</td><td data-l="Exemple"><code>!!str 3</code> → <code>"3"</code></td></tr>
+    <tr><td data-l="Tag"><code>!!binary</code></td><td data-l="Type">données binaires codées en base 64</td><td data-l="Exemple"><code>!!binary dGVzdA==</code> → test</td></tr>
+    <tr><td data-l="Tag"><code>!!seq</code> <code>!!map</code></td><td data-l="Type">liste, tableau associatif</td><td data-l="Exemple"><code>!!seq [a, b]</code></td></tr>
+    <tr><td data-l="Tag"><code>!!set</code></td><td data-l="Type"><b>ensemble</b> : non ordonné, sans doublon</td><td data-l="Exemple"><code>!!set { a, b }</code></td></tr>
+    <tr><td data-l="Tag"><code>!!omap</code></td><td data-l="Type">tableau associatif <b>ordonné</b></td><td data-l="Exemple"><code>!!omap [ key: value ]</code></td></tr>
+  </tbody></table></div>
+  <p>Le vrai intérêt des tags : définir <b>ses propres types</b>. On déclare le tag en tête, puis on l'utilise.</p>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="un type personnalisé">
+%TAG !personne! tag:foo.org,2004:bar
+---
+- !personne
+    nom:    Simpson
+    prenom: Omer
+</script>
+  <div class="box tip"><span class="lbl">Précision sur cet exemple du cours</span><p>À l'examen, reproduis-le tel quel. En pratique, un parseur lit <code>!personne</code> comme un type local et n'utilise pas la déclaration <code>%TAG</code>. Pour que le raccourci serve vraiment, on déclare un préfixe et on ajoute un suffixe : <code>%TAG !foo! tag:foo.org,2004:</code> puis <code>- !foo!bar</code>, qui équivaut à <code>!&lt;tag:foo.org,2004:bar&gt;</code>.</p></div>
+  <p>Les lignes qui commencent par <code>%</code> sont des <b>directives</b> : des consignes pour le parseur. Il en existe <b>deux</b>.</p>
+  <ul>
+    <li><code>%TAG</code> déclare un tag.</li>
+    <li><code>%YAML 1.1</code> indique la version. Un parseur 1.1 doit <b>refuser</b> un document en version <b>majeure</b> supérieure (2.0), et seulement <b>avertir</b> pour une version <b>mineure</b> supérieure (1.2).</li>
+  </ul>
+
+  <h2>Encodage</h2>
+  <p>Un document YAML est en Unicode : <b>UTF-8</b> (par défaut), <b>UTF-16</b> ou <b>UTF-32</b>. Le parseur reconnaît l'encodage grâce au début du fichier. Tout autre encodage est impossible, en particulier <b>ISO-8859-1</b>. C'est une différence avec XML, qui l'accepte si le prologue l'annonce.</p>
+
+  <h2>YAML par programme</h2>
+  <div class="tw"><table class="t stack"><thead><tr><th>Langage</th><th>Bibliothèque</th><th>Lire</th><th>Écrire</th></tr></thead><tbody>
+    <tr><td data-l="Langage"><b>Python</b></td><td data-l="Bibliothèque">PyYAML</td><td data-l="Lire"><code>yaml.safe_load(f)</code>, <code>yaml.load_all(f)</code></td><td data-l="Écrire"><code>yaml.dump(objet)</code>, <code>yaml.dump_all(liste)</code></td></tr>
+    <tr><td data-l="Langage"><b>Java</b></td><td data-l="Bibliothèque">JYaml</td><td data-l="Lire"><code>Yaml.load(fichier)</code>, <code>Yaml.loadType(fichier, Classe.class)</code></td><td data-l="Écrire"><code>Yaml.dump(objet, fichier)</code></td></tr>
+    <tr><td data-l="Langage"><b>Go</b></td><td data-l="Bibliothèque">Goyaml</td><td data-l="Lire"><code>yaml.Unmarshal(source, &amp;user)</code></td><td data-l="Écrire"><code>yaml.Marshal(user)</code></td></tr>
+  </tbody></table></div>
+<script type="text/plain" class="src" data-lang="python" data-cap="Python 3 avec PyYAML">
+import yaml
+
+with open("recette.yaml", encoding="utf-8") as f:
+    recette = yaml.safe_load(f)          # texte YAML -> dictionnaire
+print(recette["ingredients"][0])         # riz
+
+recette["difficulte"] = "facile"
+with open("recette2.yaml", "w", encoding="utf-8") as f:
+    yaml.dump(recette, f, allow_unicode=True, sort_keys=False)
+
+# plusieurs documents dans un même fichier
+for doc in yaml.safe_load_all("--- 1\n--- 2\n"):
+    print(doc)
+</script>
+  <ul>
+    <li>Le support date de 2009 et écrit du <b>Python 2</b> : <code>print yaml.load(open(…))</code>. En Python 3, <code>print</code> prend des parenthèses et <code>yaml.load</code> seul ne marche plus dans les versions récentes : utilise <code>safe_load</code>.</li>
+    <li><b><code>default_flow_style=True</code></b> écrit en flux <code>[0, 1, 2]</code> ; <b><code>False</code></b> écrit en bloc, un tiret par ligne.</li>
+    <li>JYaml associe une liste à <code>ArrayList</code> et un tableau associatif à <code>HashMap</code>. Aujourd'hui, en Java, on utilise surtout SnakeYAML ou Jackson.</li>
+  </ul>
+  <div class="box trap"><span class="lbl">Question de sécurité</span><p>Un tag comme <code>!!python/object</code> peut construire n'importe quel objet Python. Charger avec <code>load()</code> un fichier venu d'internet est donc dangereux. <b><code>yaml.safe_load()</code></b> se limite aux types de base de YAML : c'est la réponse attendue pour une source non fiable.</p></div>
+
+  <h2>YAML, JSON ou XML ?</h2>
+  <div class="tw"><table class="t stack"><thead><tr><th>Critère</th><th>YAML</th><th>JSON</th><th>XML</th></tr></thead><tbody>
+    <tr><td data-l="Critère"><b>Structure donnée par</b></td><td data-l="YAML">l'indentation</td><td data-l="JSON"><code>{ }</code> et <code>[ ]</code></td><td data-l="XML">les balises</td></tr>
+    <tr><td data-l="Critère"><b>Lisibilité</b></td><td data-l="YAML">la meilleure</td><td data-l="JSON">bonne</td><td data-l="XML">verbeux</td></tr>
+    <tr><td data-l="Critère"><b>Commentaires</b></td><td data-l="YAML">oui, <code>#</code></td><td data-l="JSON">non</td><td data-l="XML">oui, <code>&lt;!-- --&gt;</code></td></tr>
+    <tr><td data-l="Critère"><b>Types reconnus</b></td><td data-l="YAML">oui, avec les dates</td><td data-l="JSON">oui, sans les dates</td><td data-l="XML">non, il faut un schéma</td></tr>
+    <tr><td data-l="Critère"><b>Références</b></td><td data-l="YAML">ancres et alias</td><td data-l="JSON">non</td><td data-l="XML"><code>ID</code> / <code>IDREF</code> avec une DTD</td></tr>
+    <tr><td data-l="Critère"><b>Texte structuré</b> (livre, DocBook)</td><td data-l="YAML">non adapté</td><td data-l="JSON">non adapté</td><td data-l="XML">oui</td></tr>
+    <tr><td data-l="Critère"><b>Usage principal</b></td><td data-l="YAML">configuration, sérialisation</td><td data-l="JSON">échanges web</td><td data-l="XML">documents, échanges avec schéma strict</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>Depuis la <b>version 1.2</b>, <b>tout document JSON est un document YAML valide</b>. L'inverse est faux.</li>
+    <li>Les deux usages de YAML selon le cours : les <b>fichiers de configuration</b> (Ruby on Rails) et la <b>sérialisation de données</b>.</li>
+    <li>Conclusion du cours : YAML ne remplace pas XML pour du texte structuré, mais il est plus adapté pour sérialiser des données et pour des configurations modifiées par des non-spécialistes.</li>
+  </ul>
+  <div class="box tip"><span class="lbl">Tes deux supports ne disent pas la même chose</span><p>Le cours YAML dit que JSON est « lié à JavaScript » ; le cours JSON dit que c'est un format « indépendant du langage ». Les deux se défendent : la <b>notation</b> vient de JavaScript, mais <b>tous</b> les langages savent la lire. À l'examen, écris les deux idées et tu es couvert.</p></div>
+
+  <h2>Exercices</h2>
+  <div class="exo" id="yaml-ex1"><div class="exo-h"><span class="exo-n">Ex. 1</span><h3>De JSON à YAML, et retour</h3></div>
+    <div class="enonce"><b>Énoncé</b><p>Écris ce document en YAML, en bloc, avec le moins de guillemets possible. Attention à deux valeurs.</p></div>
+<script type="text/plain" class="src" data-lang="json" data-cap="client.json" data-pair="c">
+{
+  "client": "Awa Ba",
+  "code": "0042",
+  "actif": true,
+  "telephones": ["77 000 00 00", "33 000 00 00"],
+  "commandes": [
+    { "numero": 1, "titre": "Livre : XML facile", "livree": null }
+  ]
+}
+</script>
+    <ol class="method"><li>Remplace l'accolade extérieure par des lignes <code>clé: valeur</code> alignées à gauche.</li><li>Pour chaque tableau, va à la ligne et mets un tiret par élément.</li><li>Cherche les valeurs que YAML lirait autrement : un nombre écrit comme une chaîne, un texte avec deux-points.</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div class="in">
+<script type="text/plain" class="src" data-lang="yaml" data-cap="client.yaml" data-pair="c">
+client: Awa Ba
+code: "0042"                        # sans guillemets : octal 042 = 34
+actif: true
+telephones:
+  - 77 000 00 00
+  - 33 000 00 00
+commandes:
+  - numero: 1
+    titre: "Livre : XML facile"     # « : » suivi d'une espace
+    livree: null
+</script>
+      <div class="why"><b>À retenir</b><p>Les guillemets restent nécessaires pour <code>"0042"</code> (sinon c'est un nombre) et pour le titre (sinon erreur de syntaxe). Les numéros de téléphone contiennent des espaces : ce sont déjà des chaînes.</p></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="yaml-ex2"><div class="exo-h"><span class="exo-n">Ex. 2</span><h3>Devine le type</h3></div>
+    <div class="enonce"><b>Énoncé</b><p>Donne le type et la valeur de chaque ligne pour un parseur YAML 1.1, puis vérifie dans le <a href="#ymlab">lecteur YAML</a>.</p></div>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="types.yaml" data-types="int:12,str:12,float:12,str:12 ans,bool:true,str:oui,null:null,date:2026-10-05,str:05/10/2026,int:0,int:3661,float:1230.15">
+a: 12
+b: "12"
+c: 12.0
+d: 12 ans
+e: yes
+f: oui
+g: ~
+h: 2026-10-05
+i: 05/10/2026
+j: 0x0
+k: 1:01:01
+l: 1_230.15
+</script>
+    <details class="corr"><summary>Voir la correction</summary><div class="in">
+      <div class="tw"><table class="t stack"><thead><tr><th>Clé</th><th>Type</th><th>Pourquoi</th></tr></thead><tbody>
+        <tr><td data-l="Clé"><code>a</code></td><td data-l="Type">entier 12</td><td data-l="Pourquoi">Des chiffres seuls</td></tr>
+        <tr><td data-l="Clé"><code>b</code></td><td data-l="Type">chaîne</td><td data-l="Pourquoi">Les guillemets forcent la chaîne</td></tr>
+        <tr><td data-l="Clé"><code>c</code></td><td data-l="Type">flottant 12.0</td><td data-l="Pourquoi">Le point décimal</td></tr>
+        <tr><td data-l="Clé"><code>d</code></td><td data-l="Type">chaîne</td><td data-l="Pourquoi">« 12 ans » n'est pas un nombre</td></tr>
+        <tr><td data-l="Clé"><code>e</code></td><td data-l="Type">booléen vrai</td><td data-l="Pourquoi"><code>yes</code> = <code>true</code> en YAML 1.1</td></tr>
+        <tr><td data-l="Clé"><code>f</code></td><td data-l="Type">chaîne</td><td data-l="Pourquoi">YAML ne connaît que l'anglais</td></tr>
+        <tr><td data-l="Clé"><code>g</code></td><td data-l="Type">nul</td><td data-l="Pourquoi"><code>~</code> = <code>null</code></td></tr>
+        <tr><td data-l="Clé"><code>h</code></td><td data-l="Type">date</td><td data-l="Pourquoi">Forme AAAA-MM-JJ</td></tr>
+        <tr><td data-l="Clé"><code>i</code></td><td data-l="Type">chaîne</td><td data-l="Pourquoi">La date à la française n'est pas reconnue</td></tr>
+        <tr><td data-l="Clé"><code>j</code></td><td data-l="Type">entier 0</td><td data-l="Pourquoi">Hexadécimal</td></tr>
+        <tr><td data-l="Clé"><code>k</code></td><td data-l="Type">entier 3661</td><td data-l="Pourquoi">Base 60 : 3600 + 60 + 1</td></tr>
+        <tr><td data-l="Clé"><code>l</code></td><td data-l="Type">flottant 1230.15</td><td data-l="Pourquoi">Le tiret bas sépare les milliers</td></tr>
+      </tbody></table></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="yaml-ex3"><div class="exo-h"><span class="exo-n">Ex. 3</span><h3>Corriger un fichier de configuration</h3></div>
+    <div class="enonce"><b>Énoncé</b><p>Ce fichier contient <b>5 erreurs</b>. Trouve-les et corrige-les. La ligne 3 commence par une tabulation. Charge « Configuration à corriger » dans le <a href="#ymlab">lecteur YAML</a>.</p></div>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="config.yaml (à corriger)" data-file="yaml/config_erreurs.yaml" data-bad="1">
+application:
+  nom:Gestion des notes
+	version: "1.0"
+  titre: UASZ : service pédagogique
+   port: 8080
+  langues: [fr, en
+</script>
+    <ol class="method"><li>Regarde d'abord les espaces : après chaque <code>:</code>, et au début de chaque ligne.</li><li>Trace une ligne verticale : toutes les clés d'un même objet commencent-elles dans la même colonne ?</li><li>Termine par les valeurs : guillemets et crochets fermés, deux-points dans le texte.</li></ol>
+    <details class="corr"><summary>Voir la correction (5 erreurs)</summary><div class="in">
+      <ol>
+        <li>Ligne 2, <code>nom:Gestion des notes</code> : il manque l'espace après les deux-points.</li>
+        <li>Ligne 3 : une <b>tabulation</b> au lieu de deux espaces.</li>
+        <li>Ligne 4, <code>UASZ : service pédagogique</code> : deux-points suivis d'une espace dans un texte → guillemets.</li>
+        <li>Ligne 5, <code>port</code> : trois espaces au lieu de deux, la clé n'est plus alignée.</li>
+        <li>Ligne 6 : le crochet <code>]</code> manque.</li>
+      </ol>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="config.yaml corrigé" data-file="yaml/config_corrige.yaml">
+application:
+  nom: Gestion des notes
+  version: "1.0"
+  titre: "UASZ : service pédagogique"
+  port: 8080
+  langues: [fr, en]
+</script>
+      <div class="why"><b>À retenir</b><p>Le parseur s'arrête à la première erreur, et son message vise parfois la ligne suivante : sans l'espace de la ligne 2, c'est la ligne 3 qui est signalée. <code>version: "1.0"</code> garde ses guillemets pour rester une chaîne.</p></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="yaml-ex4"><div class="exo-h"><span class="exo-n">Ex. 4</span><h3>Ne rien recopier : ancres et alias</h3></div>
+    <div class="enonce"><b>Énoncé</b><p>Deux bases de données, « développement » et « production », partagent le même moteur <code>postgresql</code> et le même port 5432. L'hôte par défaut est <code>localhost</code>, sauf en production (<code>db.example.sn</code>). Écris la configuration sans recopier les valeurs communes.</p></div>
+    <ol class="method"><li>Écris une seule fois les valeurs communes, sous une clé <code>defaut</code>, et pose une ancre dessus.</li><li>Reprends-les par un alias dans les deux autres blocs.</li><li>Pour reprendre <b>et</b> modifier, il faut la clé de fusion <code>&lt;&lt;</code> (une extension de YAML 1.1, hors du cours).</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div class="in">
+      <div class="files">
+<script type="text/plain" class="src" data-lang="yaml" data-cap="bases.yaml" data-file="yaml/bases.yaml">
+defaut: &defaut
+  moteur: postgresql
+  hote: localhost
+  port: 5432
+
+developpement:
+  <<: *defaut
+  base: notes_dev
+
+production:
+  <<: *defaut
+  hote: db.example.sn
+  base: notes_prod
+</script>
+<script type="text/plain" class="src" data-lang="json" data-cap="une fois lu" data-same="yaml/bases.yaml">
+{
+  "defaut": { "moteur": "postgresql", "hote": "localhost", "port": 5432 },
+  "developpement": { "moteur": "postgresql", "hote": "localhost", "port": 5432, "base": "notes_dev" },
+  "production": { "moteur": "postgresql", "hote": "db.example.sn", "port": 5432, "base": "notes_prod" }
+}
+</script>
+      </div>
+      <div class="why"><b>À retenir</b><p><code>*defaut</code> seul reprend la valeur <b>entière</b>. <code>&lt;&lt;: *defaut</code> fusionne les clés, et une clé écrite dans le bloc (<code>hote</code>) gagne sur la clé fusionnée.</p></div>
+    </div></details>
+  </div>
+
+  <div class="apply"><h2 id="yaml-appli">Exercices d'application</h2><ul><li><a href="#tp-json"><b>TP</b>Tes fichiers JSON et YAML relus</a></li><li><a href="#tpjson-ex2"><b>TP</b>Alléger note2.yml avec des ancres</a></li><li><a href="#td4"><b>TD 4</b>La fiche JSON corrigée</a></li></ul></div>
+  <div class="quiz" data-ch="yaml"></div>
 </section>
 
 <section class="view" id="v-td1" hidden>
@@ -2716,6 +3317,458 @@ xmllint --noout --valid --noent projet.xml                # si le document utili
   </div>
 </section>
 
+<section class="view" id="v-td4" hidden>
+  <span class="kicker">TD et TP 4 · corrigé</span>
+  <h1>TD / TP 4 : syntaxe et vérification de documents JSON</h1>
+  <p class="lead">Toute la fiche JSON, corrigée : trois exercices de TD sur papier, puis deux TP sur machine. Les fichiers JSON ont été contrôlés, les programmes Python et Java exécutés : les affichages montrés sont les vrais.</p>
+
+  <div class="exo" id="td4-ex1"><div class="exo-h"><span class="exo-n">Ex. 1</span><h2>Structure et typage JSON</h2></div>
+    <div class="enonce"><b>Énoncé</b><p>Pour le document ci-dessous : 1) identifie les paires clé-valeur ; 2) distingue valeurs atomiques et complexes ; 3) explique la différence entre objet et tableau ; 4) peut-on avoir deux clés identiques dans un même objet ? Justifie.</p></div>
+<script type="text/plain" class="src" data-lang="json" data-cap="film.json (énoncé)">
+{
+  "title": "The Social Network",
+  "year": 2010,
+  "oscar": false,
+  "director": { "last_name": "Fincher", "first_name": "David" },
+  "actors": ["Eisenberg", "Mara", "Garfield"]
+}
+</script>
+    <ol class="method"><li>Repère chaque deux-points : à sa gauche, une clé ; à sa droite, sa valeur. Compte les deux-points, tu comptes les paires.</li><li>Regarde le premier caractère de la valeur : <code>{</code> ou <code>[</code>, elle est complexe ; sinon, elle est atomique.</li><li>Pour une valeur atomique, précise le type : les guillemets font une chaîne.</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div class="in">
+      <h3>1 et 2. Les paires et leurs valeurs</h3>
+      <div class="tw"><table class="t stack"><thead><tr><th>Clé</th><th>Valeur</th><th>Famille</th><th>Type</th></tr></thead><tbody>
+        <tr><td data-l="Clé"><code>title</code></td><td data-l="Valeur"><code>"The Social Network"</code></td><td data-l="Famille">atomique</td><td data-l="Type">chaîne</td></tr>
+        <tr><td data-l="Clé"><code>year</code></td><td data-l="Valeur"><code>2010</code></td><td data-l="Famille">atomique</td><td data-l="Type">nombre entier</td></tr>
+        <tr><td data-l="Clé"><code>oscar</code></td><td data-l="Valeur"><code>false</code></td><td data-l="Famille">atomique</td><td data-l="Type">booléen</td></tr>
+        <tr><td data-l="Clé"><code>director</code></td><td data-l="Valeur"><code>{ … }</code></td><td data-l="Famille"><b>complexe</b></td><td data-l="Type">objet de 2 paires</td></tr>
+        <tr><td data-l="Clé"><code>last_name</code></td><td data-l="Valeur"><code>"Fincher"</code></td><td data-l="Famille">atomique</td><td data-l="Type">chaîne (dans <code>director</code>)</td></tr>
+        <tr><td data-l="Clé"><code>first_name</code></td><td data-l="Valeur"><code>"David"</code></td><td data-l="Famille">atomique</td><td data-l="Type">chaîne (dans <code>director</code>)</td></tr>
+        <tr><td data-l="Clé"><code>actors</code></td><td data-l="Valeur"><code>[ … ]</code></td><td data-l="Famille"><b>complexe</b></td><td data-l="Type">tableau de 3 chaînes</td></tr>
+      </tbody></table></div>
+      <p>Soit <b>7 paires</b> : 5 au premier niveau et 2 dans <code>director</code>. Les trois acteurs sont des valeurs <b>sans clé</b> : ce ne sont pas des paires.</p>
+      <h3>3. Objet ou tableau</h3>
+      <div class="tw"><table class="t stack"><thead><tr><th></th><th>Objet <code>{ }</code></th><th>Tableau <code>[ ]</code></th></tr></thead><tbody>
+        <tr><td data-l="Critère"><b>Contient</b></td><td data-l="Objet">un ensemble de paires clé-valeur</td><td data-l="Tableau">une liste de valeurs</td></tr>
+        <tr><td data-l="Critère"><b>Accès</b></td><td data-l="Objet">par la clé : <code>film.year</code></td><td data-l="Tableau">par la position : <code>film.actors[0]</code></td></tr>
+        <tr><td data-l="Critère"><b>Ordre</b></td><td data-l="Objet">sans importance</td><td data-l="Tableau">significatif</td></tr>
+        <tr><td data-l="Critère"><b>Doublons</b></td><td data-l="Objet">clé au plus une fois</td><td data-l="Tableau">permis</td></tr>
+      </tbody></table></div>
+      <h3>4. Deux clés identiques ?</h3>
+      <p><b>Non.</b> Un objet est un <b>ensemble</b> de paires, et une clé y apparaît <b>au plus une fois</b>. Justification : la clé sert à retrouver la valeur ; avec deux <code>"year"</code>, on ne saurait pas laquelle lire.</p>
+      <p>En pratique, la norme RFC 8259 dit que les noms <i>devraient</i> être uniques, et la plupart des parseurs ne signalent rien : ils gardent la dernière valeur. La même clé peut en revanche servir dans <b>deux objets différents</b> : <code>last_name</code> existe dans chaque acteur du <a href="#json">document du cours</a>.</p>
+      <div class="why"><b>À retenir</b><p>Atomique = chaîne, nombre, booléen, nul. Complexe = objet, tableau. Pour plusieurs valeurs sous un même nom, on n'écrit pas deux fois la clé : on lui donne un tableau.</p></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="td4-ex2"><div class="exo-h"><span class="exo-n">Ex. 2</span><h2>Modélisation : une plateforme universitaire</h2></div>
+    <div class="enonce"><b>Énoncé</b><p>Une plateforme gère des <b>étudiants</b> (matricule, nom, e-mail), des <b>cours</b> (code, intitulé, crédits) et des <b>inscriptions</b> (date d'inscription). Propose une modélisation <b>imbriquée</b> et une modélisation <b>normalisée</b>, compare-les, donne les risques d'incohérence et les limites de JSON en matière de schéma.</p></div>
+    <ol class="method"><li>Dis la relation en français : un étudiant suit plusieurs cours, un cours a plusieurs étudiants. C'est du plusieurs à plusieurs, et l'inscription porte la date.</li><li>Imbriqué : pars de l'étudiant et range tout ce qui le concerne à l'intérieur.</li><li>Normalisé : une liste par entité, comme trois tables SQL, reliées par les identifiants.</li><li>Compare en te demandant : où faut-il écrire si l'intitulé d'un cours change ?</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div class="in">
+      <h3>Les deux modèles</h3>
+      <div class="files">
+<script type="text/plain" class="src" data-lang="json" data-cap="imbriqué" data-file="td4/ex2/plateforme_imbriquee.json">
+{
+  "etudiants": [
+    {
+      "matricule": "ET001",
+      "nom": "Diop",
+      "email": "amadou.diop@example.sn",
+      "inscriptions": [
+        {
+          "dateInscription": "2026-10-05",
+          "cours": { "code": "INF411", "intitule": "Formats de données", "credits": 4 }
+        },
+        {
+          "dateInscription": "2026-10-06",
+          "cours": { "code": "INF412", "intitule": "Bases de données avancées", "credits": 5 }
+        }
+      ]
+    },
+    {
+      "matricule": "ET002",
+      "nom": "Fall",
+      "email": "aissatou.fall@example.sn",
+      "inscriptions": [
+        {
+          "dateInscription": "2026-10-05",
+          "cours": { "code": "INF411", "intitule": "Formats de données", "credits": 4 }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="text/plain" class="src" data-lang="json" data-cap="normalisé" data-file="td4/ex2/plateforme_normalisee.json">
+{
+  "etudiants": [
+    { "matricule": "ET001", "nom": "Diop", "email": "amadou.diop@example.sn" },
+    { "matricule": "ET002", "nom": "Fall", "email": "aissatou.fall@example.sn" }
+  ],
+  "cours": [
+    { "code": "INF411", "intitule": "Formats de données", "credits": 4 },
+    { "code": "INF412", "intitule": "Bases de données avancées", "credits": 5 }
+  ],
+  "inscriptions": [
+    { "etudiant": "ET001", "cours": "INF411", "dateInscription": "2026-10-05" },
+    { "etudiant": "ET001", "cours": "INF412", "dateInscription": "2026-10-06" },
+    { "etudiant": "ET002", "cours": "INF411", "dateInscription": "2026-10-05" }
+  ]
+}
+</script>
+      </div>
+      <p>Les deux fichiers disent exactement la même chose : 2 étudiants, 2 cours, 3 inscriptions. Mais INF411 est décrit <b>deux fois</b> dans le premier, <b>une fois</b> dans le second.</p>
+      <h3>Comparaison</h3>
+      <div class="tw"><table class="t stack"><thead><tr><th>Critère</th><th>Imbriqué</th><th>Normalisé</th></tr></thead><tbody>
+        <tr><td data-l="Critère"><b>Lire un étudiant et ses cours</b></td><td data-l="Imbriqué">Direct : tout est au même endroit</td><td data-l="Normalisé">Il faut recouper les trois listes (jointure)</td></tr>
+        <tr><td data-l="Critère"><b>Lire les inscrits d'un cours</b></td><td data-l="Imbriqué">Il faut parcourir tous les étudiants</td><td data-l="Normalisé">On filtre <code>inscriptions</code></td></tr>
+        <tr><td data-l="Critère"><b>Redondance</b></td><td data-l="Imbriqué">Forte : le cours est recopié à chaque inscription</td><td data-l="Normalisé">Aucune</td></tr>
+        <tr><td data-l="Critère"><b>Modifier un intitulé</b></td><td data-l="Imbriqué">Partout où il apparaît</td><td data-l="Normalisé">À un seul endroit</td></tr>
+        <tr><td data-l="Critère"><b>Cours sans inscrit</b></td><td data-l="Imbriqué">Impossible à représenter</td><td data-l="Normalisé">Possible</td></tr>
+        <tr><td data-l="Critère"><b>Rappelle</b></td><td data-l="Imbriqué">Un document (base documentaire)</td><td data-l="Normalisé">Des tables SQL et des clés étrangères</td></tr>
+        <tr><td data-l="Critère"><b>À choisir pour</b></td><td data-l="Imbriqué">Envoyer une fiche complète à une page web</td><td data-l="Normalisé">Stocker et modifier des données</td></tr>
+      </tbody></table></div>
+      <h3>Risques d'incohérence</h3>
+      <div class="tw"><table class="t stack"><thead><tr><th>Modèle</th><th>Risque</th><th>Exemple</th></tr></thead><tbody>
+        <tr><td data-l="Modèle">Imbriqué</td><td data-l="Risque">Copies qui divergent</td><td data-l="Exemple">INF411 vaut 4 crédits chez Diop et 5 chez Fall</td></tr>
+        <tr><td data-l="Modèle">Imbriqué</td><td data-l="Risque">Perte d'information</td><td data-l="Exemple">Supprimer le dernier inscrit efface aussi le cours</td></tr>
+        <tr><td data-l="Modèle">Normalisé</td><td data-l="Risque">Référence vers rien</td><td data-l="Exemple">Une inscription vers <code>"ET999"</code>, qui n'existe pas</td></tr>
+        <tr><td data-l="Modèle">Les deux</td><td data-l="Risque">Identifiant en double</td><td data-l="Exemple">Deux étudiants avec le matricule ET001</td></tr>
+      </tbody></table></div>
+      <div class="box you"><span class="lbl">Un exemple réel dans ton TP</span><p>Dans tes fichiers, les notes de <b>ET005</b> sont dans <code>etudiants_notes.json</code> mais pas dans <code>notes.json</code>. Deux copies des mêmes données ont divergé, sans aucun message d'erreur : c'est exactement le risque décrit ici.</p></div>
+      <h3>Limites de JSON en matière de schéma</h3>
+      <ul>
+        <li>Le format lui-même n'a <b>pas de langage de schéma</b> : rien n'oblige un étudiant à avoir un e-mail, rien n'empêche <code>"credits": "quatre"</code>.</li>
+        <li>Pas de clé primaire ni de clé étrangère : l'unicité et les références se contrôlent dans le programme.</li>
+        <li>Pas de type date, ni de contrainte (motif, minimum) dans le format.</li>
+      </ul>
+      <p>On complète avec <b>JSON Schema</b>, un document séparé. Voici celui du modèle normalisé, et ce qu'il accepte ou refuse (testé avec un vrai validateur) :</p>
+<script type="text/plain" class="src" data-lang="json" data-cap="plateforme.schema.json" data-file="td4/ex2/plateforme.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plateforme universitaire (modèle normalisé)",
+  "type": "object",
+  "required": ["etudiants", "cours", "inscriptions"],
+  "additionalProperties": false,
+  "properties": {
+    "etudiants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["matricule", "nom", "email"],
+        "additionalProperties": false,
+        "properties": {
+          "matricule": { "type": "string", "pattern": "^ET[0-9]{3}$" },
+          "nom": { "type": "string", "minLength": 1 },
+          "email": { "type": "string", "pattern": "^[^@ ]+@[^@ ]+$" }
+        }
+      }
+    },
+    "cours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "intitule", "credits"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "pattern": "^INF[0-9]{3}$" },
+          "intitule": { "type": "string" },
+          "credits": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "inscriptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["etudiant", "cours", "dateInscription"],
+        "additionalProperties": false,
+        "properties": {
+          "etudiant": { "type": "string" },
+          "cours": { "type": "string" },
+          "dateInscription": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        }
+      }
+    }
+  }
+}
+</script>
+      <div class="tw"><table class="t stack"><thead><tr><th>Modification</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody>
+        <tr><td data-l="Modification">Document corrigé</td><td data-l="Verdict"><span class="st-ok">valide</span></td><td data-l="Pourquoi"></td></tr>
+        <tr><td data-l="Modification"><code>"credits": "4"</code></td><td data-l="Verdict"><span class="st-ko">refusé</span></td><td data-l="Pourquoi">Chaîne au lieu d'entier</td></tr>
+        <tr><td data-l="Modification">Étudiant sans <code>email</code></td><td data-l="Verdict"><span class="st-ko">refusé</span></td><td data-l="Pourquoi"><code>required</code></td></tr>
+        <tr><td data-l="Modification">Clé <code>tel</code> en plus</td><td data-l="Verdict"><span class="st-ko">refusé</span></td><td data-l="Pourquoi"><code>additionalProperties: false</code></td></tr>
+        <tr><td data-l="Modification">Date <code>05/10/2026</code></td><td data-l="Verdict"><span class="st-ko">refusé</span></td><td data-l="Pourquoi">Ne suit pas le motif AAAA-MM-JJ</td></tr>
+        <tr><td data-l="Modification">Inscription vers <code>"ET999"</code></td><td data-l="Verdict"><span class="st-mid">accepté !</span></td><td data-l="Pourquoi">JSON Schema ne vérifie pas les références. Une DTD le ferait avec <code>ID</code> / <code>IDREF</code></td></tr>
+        <tr><td data-l="Modification">Deux étudiants ET001</td><td data-l="Verdict"><span class="st-mid">accepté !</span></td><td data-l="Pourquoi">L'unicité d'un champ n'est pas vérifiée non plus</td></tr>
+      </tbody></table></div>
+      <div class="why"><b>À retenir</b><p>Imbriqué = lecture rapide, redondance. Normalisé = mise à jour sûre, jointures. Même avec un schéma, JSON laisse au programme le contrôle des références et de l'unicité.</p></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="td4-ex3"><div class="exo-h"><span class="exo-n">Ex. 3</span><h2>JSON contre XML</h2></div>
+    <div class="enonce"><b>Énoncé</b><p>Donne les avantages de JSON, ses inconvénients, les cas où XML reste préférable, et discute l'absence native de schéma.</p></div>
+    <ol class="method"><li>Appuie chaque argument sur un mini-exemple : une phrase sans preuve vaut peu de points.</li><li>Pour « cas où XML reste préférable », pense à ce que JSON ne sait pas écrire : texte balisé, espaces de noms, contraintes.</li><li>Termine par une conclusion qui choisit selon l'usage, pas par « JSON est meilleur ».</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div class="in">
+      <div class="files">
+<script type="text/plain" class="src" data-lang="json" data-cap="cours.json" data-file="td4/ex3/cours.json">
+{
+  "code": "INF411",
+  "intitule": "Formats de données",
+  "credits": 4,
+  "obligatoire": true,
+  "seances": ["lundi", "jeudi"]
+}
+</script>
+<script type="text/plain" class="src" data-lang="xml" data-cap="cours.xml" data-file="td4/ex3/cours.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<cours code="INF411">
+  <intitule>Formats de données</intitule>
+  <credits>4</credits>
+  <obligatoire>true</obligatoire>
+  <seances>
+    <seance>lundi</seance>
+    <seance>jeudi</seance>
+  </seances>
+</cours>
+</script>
+      </div>
+      <div class="tw"><table class="t stack"><thead><tr><th>Avantages de JSON</th><th>Preuve sur l'exemple</th></tr></thead><tbody>
+        <tr><td data-l="Avantage"><b>Léger</b></td><td data-l="Preuve">131 octets contre 248 : pas de balise fermante</td></tr>
+        <tr><td data-l="Avantage"><b>Lisible et intuitif</b></td><td data-l="Preuve">Deux structures à connaître seulement : objet et tableau</td></tr>
+        <tr><td data-l="Avantage"><b>Typé</b></td><td data-l="Preuve"><code>4</code> est un nombre, <code>true</code> un booléen ; en XML, <code>&lt;credits&gt;4&lt;/credits&gt;</code> est du texte</td></tr>
+        <tr><td data-l="Avantage"><b>Facile à parser</b></td><td data-l="Preuve">Une ligne dans chaque langage ; l'objet obtenu s'utilise directement</td></tr>
+        <tr><td data-l="Avantage"><b>Naturel sur le web</b></td><td data-l="Preuve">C'est la notation des objets JavaScript</td></tr>
+      </tbody></table></div>
+      <div class="tw"><table class="t stack"><thead><tr><th>Inconvénients de JSON</th><th>Conséquence</th></tr></thead><tbody>
+        <tr><td data-l="Inconvénient">Pas de schéma intégré</td><td data-l="Conséquence">Un document incomplet passe inaperçu</td></tr>
+        <tr><td data-l="Inconvénient">Pas de langage de requête associé</td><td data-l="Conséquence">On parcourt l'objet dans un programme, là où XML a XPath et XQuery</td></tr>
+        <tr><td data-l="Inconvénient">Pas de commentaire</td><td data-l="Conséquence">Peu pratique pour une configuration (d'où YAML)</td></tr>
+        <tr><td data-l="Inconvénient">Pas d'espaces de noms</td><td data-l="Conséquence">Risque de conflit en mélangeant deux vocabulaires</td></tr>
+        <tr><td data-l="Inconvénient">Pas de contenu mixte</td><td data-l="Conséquence">Impossible d'écrire simplement une phrase avec un mot en gras</td></tr>
+      </tbody></table></div>
+      <p><b>XML reste préférable</b> pour : des <b>documents</b> (livre, article, DocBook, XHTML) ; des échanges où le <b>contrat doit être strict</b> et vérifié avant traitement (banque, administration) avec XSD ; le mélange de vocabulaires grâce aux espaces de noms (MathML dans XHTML) ; la <b>transformation</b> vers d'autres formats avec XSLT.</p>
+      <p><b>Sur l'absence native de schéma.</b> C'est une <b>force</b> au début : on ajoute un champ sans rien déclarer, deux objets peuvent différer. C'est une <b>faiblesse</b> quand plusieurs équipes échangent des données : chacun doit deviner les champs obligatoires et les types, et l'erreur n'apparaît qu'à l'exécution. JSON Schema comble ce manque, mais il est facultatif et séparé du document, alors qu'un document XML désigne sa DTD ou son schéma.</p>
+      <div class="why"><b>Conclusion type</b><p>JSON pour échanger des <b>données</b> entre programmes, surtout sur le web ; XML pour des <b>documents</b> et pour des échanges qui exigent une validation stricte.</p></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="td4-tp1"><div class="exo-h"><span class="exo-n">TP 1</span><h2>Créer et valider un document JSON</h2></div>
+    <div class="enonce"><b>Énoncé</b><p>Écris un document JSON qui décrit une université, une liste d'étudiants, une liste de cours et les inscriptions. Étapes : rédiger, valider avec jsonlint.com, corriger les erreurs, ajouter un tableau imbriqué, ajouter un objet imbriqué complexe.</p></div>
+    <ol class="method"><li>Commence par le squelette : un objet avec quatre clés, <code>universite</code> (objet) et <code>etudiants</code>, <code>cours</code>, <code>inscriptions</code> (tableaux).</li><li>Remplis une liste à la fois et valide à chaque étape, pas seulement à la fin.</li><li>Corrige toujours la <b>première</b> erreur signalée : les suivantes en sont souvent la conséquence.</li></ol>
+    <details class="corr"><summary>Voir la correction, étape par étape</summary><div class="in">
+      <h3>Étapes 1 à 3 : rédiger, valider, corriger</h3>
+      <p>Voici un premier jet avec les erreurs les plus courantes. Compte-les avant de lire la liste, ou charge « 7 erreurs à trouver » dans le <a href="#jslab">vérificateur JSON</a>.</p>
+      <div class="files">
+<script type="text/plain" class="src" data-lang="json" data-cap="premier jet (7 erreurs)" data-file="td4/tp1/universite_erreurs.json" data-bad="1">
+{
+  "universite": { "sigle": "UASZ", ville: "Ziguinchor" },
+  "etudiants": [
+    { "matricule": "ET001", "nom": 'Diop' },
+    { "matricule": "ET002" "nom": "Fall" }
+  ],
+  // les cours du semestre
+  "cours": [
+    { "code": "INF411", "credits": 04 },
+    { "code": "INF412", "credits": 5 },
+  ],
+  "inscriptions": [
+    { "etudiant": "ET001", "cours": "INF411", "validee": True }
+  ]
+}
+</script>
+<script type="text/plain" class="src" data-lang="json" data-cap="corrigé" data-file="td4/tp1/universite_v1.json">
+{
+  "universite": { "sigle": "UASZ", "ville": "Ziguinchor" },
+  "etudiants": [
+    { "matricule": "ET001", "nom": "Diop" },
+    { "matricule": "ET002", "nom": "Fall" }
+  ],
+  "cours": [
+    { "code": "INF411", "credits": 4 },
+    { "code": "INF412", "credits": 5 }
+  ],
+  "inscriptions": [
+    { "etudiant": "ET001", "cours": "INF411", "validee": true }
+  ]
+}
+</script>
+      </div>
+      <ol>
+        <li>Ligne 2 : la clé <code>ville</code> n'a pas de guillemets.</li>
+        <li>Ligne 4 : <code>'Diop'</code> est entre guillemets simples.</li>
+        <li>Ligne 5 : il manque la virgule après <code>"ET002"</code>.</li>
+        <li>Ligne 7 : un commentaire, interdit en JSON.</li>
+        <li>Ligne 9 : <code>04</code>, un nombre ne commence pas par un 0 inutile.</li>
+        <li>Ligne 10 : virgule en trop après le dernier élément du tableau.</li>
+        <li>Ligne 13 : <code>True</code> au lieu de <code>true</code>.</li>
+      </ol>
+      <h3>Étapes 4 et 5 : imbriquer davantage</h3>
+      <ul>
+        <li><b>Tableau imbriqué</b> : <code>horaires</code> est un tableau de tableaux, <code>[["lundi", "08:00", "10:00"], …]</code>.</li>
+        <li><b>Objet imbriqué complexe</b> : <code>evaluation</code> contient un tableau d'objets (<code>epreuves</code>) et un autre objet (<code>sessions</code>).</li>
+        <li><code>"rattrapage": null</code> dit « pas encore fixé », et <code>"langues": []</code> dit « aucune ». Ce n'est pas la même chose.</li>
+      </ul>
+<script type="text/plain" class="src" data-lang="json" data-cap="universite.json (version finale)" data-file="td4/tp1/universite.json">
+{
+  "universite": {
+    "sigle": "UASZ",
+    "nom": "Université Assane Seck de Ziguinchor",
+    "adresse": { "ville": "Ziguinchor", "pays": "Sénégal" }
+  },
+  "etudiants": [
+    { "matricule": "ET001", "nom": "Diop", "prenom": "Amadou", "langues": ["fr", "wo"] },
+    { "matricule": "ET002", "nom": "Fall", "prenom": "Aissatou", "langues": ["fr", "en"] },
+    { "matricule": "ET003", "nom": "Ndiaye", "prenom": "Moussa", "langues": [] }
+  ],
+  "cours": [
+    {
+      "code": "INF411",
+      "intitule": "Formats de données",
+      "credits": 4,
+      "horaires": [["lundi", "08:00", "10:00"], ["jeudi", "15:00", "17:00"]],
+      "evaluation": {
+        "epreuves": [
+          { "type": "Contrôle continu", "poids": 0.4 },
+          { "type": "Examen", "poids": 0.6 }
+        ],
+        "sessions": { "normale": "2027-02-15", "rattrapage": null }
+      }
+    },
+    {
+      "code": "INF412",
+      "intitule": "Bases de données avancées",
+      "credits": 5,
+      "horaires": [["mardi", "10:00", "13:00"]],
+      "evaluation": {
+        "epreuves": [{ "type": "Examen", "poids": 1.0 }],
+        "sessions": { "normale": "2027-02-17", "rattrapage": "2027-04-12" }
+      }
+    }
+  ],
+  "inscriptions": [
+    { "etudiant": "ET001", "cours": "INF411", "dateInscription": "2026-10-05" },
+    { "etudiant": "ET001", "cours": "INF412", "dateInscription": "2026-10-06" },
+    { "etudiant": "ET002", "cours": "INF411", "dateInscription": "2026-10-05" },
+    { "etudiant": "ET003", "cours": "INF412", "dateInscription": "2026-10-08" }
+  ]
+}
+</script>
+      <div class="why"><b>À retenir</b><p>JSONLint contrôle la <b>syntaxe</b> seulement. Il ne dira rien si une inscription désigne un cours inexistant ou s'il manque un nom.</p></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="td4-tp2"><div class="exo-h"><span class="exo-n">TP 2</span><h2>Manipuler un document JSON en Python et en Java</h2></div>
+    <div class="enonce"><b>Énoncé</b><p><b>Python</b> : extraire la liste des étudiants, ajouter un étudiant, supprimer un cours, calculer le nombre total d'inscriptions, réexporter le JSON modifié. <b>Java</b> (Spring Boot ou simple programme) : parser le document, lire des valeurs, en modifier une, ajouter un élément à un tableau, sérialiser. On part du fichier <code>universite.json</code> du TP 1.</p></div>
+    <ol class="method"><li>Le plan est toujours le même : lire le fichier → modifier les objets en mémoire → réécrire le fichier.</li><li>En mémoire, un objet JSON est un dictionnaire et un tableau une liste : tu manipules du Python ordinaire.</li><li>Avant de supprimer un cours, demande-toi qui y fait référence.</li></ol>
+    <details class="corr"><summary>Voir la correction en Python</summary><div class="in">
+<script type="text/plain" class="src" data-lang="python" data-cap="gestion_json.py" data-file="td4/tp2/gestion_json.py">
+import json
+
+# 1. Lire : texte JSON -> dictionnaires et listes Python
+with open("universite.json", "r", encoding="utf-8") as f:
+    data = json.load(f)
+
+# 2. Extraire la liste des étudiants
+print("Étudiants :")
+for e in data["etudiants"]:
+    print(" -", e["matricule"], e["prenom"], e["nom"])
+
+# 3. Ajouter un étudiant (en refusant un matricule déjà pris)
+nouveau = {"matricule": "ET004", "nom": "Sarr", "prenom": "Fatou", "langues": ["fr"]}
+if all(e["matricule"] != nouveau["matricule"] for e in data["etudiants"]):
+    data["etudiants"].append(nouveau)
+
+# 4. Supprimer un cours ET ses inscriptions, sinon elles pointent dans le vide
+code = "INF412"
+data["cours"] = [c for c in data["cours"] if c["code"] != code]
+data["inscriptions"] = [i for i in data["inscriptions"] if i["cours"] != code]
+
+# 5. Compter les inscriptions
+print("Nombre total d'inscriptions :", len(data["inscriptions"]))
+
+# 6. Réexporter : dictionnaires Python -> texte JSON
+with open("universite_modifie.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+print("Export terminé :", len(data["etudiants"]), "étudiants,", len(data["cours"]), "cours")
+</script>
+<script type="text/plain" class="src" data-lang="txt" data-cap="affichage obtenu">
+Étudiants :
+ - ET001 Amadou Diop
+ - ET002 Aissatou Fall
+ - ET003 Moussa Ndiaye
+Nombre total d'inscriptions : 2
+Export terminé : 4 étudiants, 1 cours
+</script>
+      <ul>
+        <li><b>Le piège de la suppression</b> : en retirant INF412 sans toucher aux inscriptions, on garderait 2 inscriptions vers un cours qui n'existe plus. C'est le <code>ON DELETE CASCADE</code> de SQL, à faire à la main.</li>
+        <li><b>Le total dépend de l'ordre</b> : 4 inscriptions avant la suppression, 2 après. Précise sur ta copie à quel moment tu comptes.</li>
+        <li><code>encoding="utf-8"</code> et <code>ensure_ascii=False</code> gardent les accents lisibles ; <code>indent=2</code> indente.</li>
+      </ul>
+    </div></details>
+    <details class="corr"><summary>Voir la correction en Java</summary><div class="in">
+      <p>Java n'a pas de lecteur JSON dans sa bibliothèque standard : on ajoute <b>Jackson</b>. Le fichier devient un arbre de <code>JsonNode</code>, comme un DOM en XML.</p>
+<script type="text/plain" class="src" data-lang="java" data-cap="GestionJson.java" data-file="td4/tp2/GestionJson.java">
+import com.fasterxml.jackson.databind.*;
+import com.fasterxml.jackson.databind.node.*;
+import java.io.File;
+
+public class GestionJson {
+  public static void main(String[] args) throws Exception {
+    ObjectMapper mapper = new ObjectMapper();
+
+    // 1. Parser : le fichier devient un arbre de noeuds
+    ObjectNode racine = (ObjectNode) mapper.readTree(new File("universite.json"));
+
+    // 2. Lire des valeurs
+    String sigle = racine.get("universite").get("sigle").asText();
+    int credits = racine.at("/cours/0/credits").asInt();      // chemin dans l'arbre
+    System.out.println(sigle + " : premier cours à " + credits + " crédits");
+    for (JsonNode e : racine.get("etudiants"))
+      System.out.println(" - " + e.get("matricule").asText() + " " + e.get("nom").asText());
+
+    // 3. Modifier une valeur
+    ((ObjectNode) racine.get("cours").get(0)).put("credits", 6);
+
+    // 4. Ajouter un élément dans un tableau
+    ArrayNode etudiants = (ArrayNode) racine.get("etudiants");
+    ObjectNode n = etudiants.addObject();
+    n.put("matricule", "ET004").put("nom", "Sarr").put("prenom", "Fatou");
+    n.putArray("langues").add("fr");
+
+    // 5. Sérialiser : l'arbre redevient du texte
+    mapper.writerWithDefaultPrettyPrinter()
+          .writeValue(new File("universite_java.json"), racine);
+    System.out.println("Export terminé : " + etudiants.size() + " étudiants");
+  }
+}
+</script>
+<script type="text/plain" class="src" data-lang="txt" data-cap="affichage obtenu">
+UASZ : premier cours à 4 crédits
+ - ET001 Diop
+ - ET002 Fall
+ - ET003 Ndiaye
+Export terminé : 4 étudiants
+</script>
+<script type="text/plain" class="src" data-lang="xml" data-cap="pom.xml (dépendance Maven, inutile avec Spring Boot Web)">
+<dependency>
+  <groupId>com.fasterxml.jackson.core</groupId>
+  <artifactId>jackson-databind</artifactId>
+  <version>2.17.2</version>
+</dependency>
+</script>
+      <div class="tw"><table class="t stack"><thead><tr><th>Étape demandée</th><th>Méthode Jackson</th></tr></thead><tbody>
+        <tr><td data-l="Étape">Parser</td><td data-l="Méthode"><code>mapper.readTree(fichier)</code></td></tr>
+        <tr><td data-l="Étape">Lire une valeur</td><td data-l="Méthode"><code>noeud.get("sigle").asText()</code>, <code>racine.at("/cours/0/credits").asInt()</code></td></tr>
+        <tr><td data-l="Étape">Modifier</td><td data-l="Méthode"><code>((ObjectNode) noeud).put("credits", 6)</code></td></tr>
+        <tr><td data-l="Étape">Ajouter à un tableau</td><td data-l="Méthode"><code>((ArrayNode) liste).addObject()</code></td></tr>
+        <tr><td data-l="Étape">Sérialiser</td><td data-l="Méthode"><code>mapper.writeValue(fichier, racine)</code></td></tr>
+      </tbody></table></div>
+      <p>Avec <b>Spring Boot</b>, Jackson est déjà inclus dans le module web : un contrôleur <code>@RestController</code> qui renvoie une <code>List&lt;Etudiant&gt;</code> répond directement en JSON, et <code>@RequestBody Etudiant e</code> transforme le JSON reçu en objet Java.</p>
+      <div class="why"><b>À retenir</b><p><code>JsonNode</code> se lit seulement ; pour modifier, on convertit en <code>ObjectNode</code> (objet) ou <code>ArrayNode</code> (tableau).</p></div>
+    </div></details>
+  </div>
+</section>
+
 <section class="view" id="v-tp-csv" hidden>
   <span class="kicker">TP · format CSV</span>
   <h1>TP CSV : la base BDServicePedagogique</h1>
@@ -3089,6 +4142,252 @@ ORDER BY e.matricule;
   </div>
 </section>
 
+<section class="view" id="v-tp-json" hidden>
+  <span class="kicker">TP · tes fichiers JSON et YAML</span>
+  <h1>Tes fichiers JSON et YAML, relus un par un</h1>
+  <p class="lead">Bonne nouvelle : tes huit fichiers sont <b>syntaxiquement corrects</b>. Les vrais problèmes sont ailleurs, dans la façon de ranger et de typer les données. C'est ce qu'un correcteur regarde en second.</p>
+
+  <h2 id="tpjson-bilan">Le bilan</h2>
+  <div class="tw"><table class="t stack"><thead><tr><th>Fichier</th><th>Contenu</th><th>Résultat</th><th>Ce qu'il faut retenir</th></tr></thead><tbody>
+    <tr><td data-l="Fichier"><code>etudiants.json</code></td><td data-l="Contenu">5 étudiants, tableau à la racine</td><td data-l="Résultat"><span class="st-ok">très bien</span></td><td data-l="À retenir">Modèle normalisé : une ligne du CSV = un objet.</td></tr>
+    <tr><td data-l="Fichier"><code>notes.json</code></td><td data-l="Contenu">8 notes</td><td data-l="Résultat"><span class="st-mid">incomplet</span></td><td data-l="À retenir">Les notes sont de vrais nombres : bien. Mais celles de <b>ET005</b> manquent, alors qu'elles sont dans les deux fichiers suivants.</td></tr>
+    <tr><td data-l="Fichier"><code>etudiants_notes.json</code></td><td data-l="Contenu">Étudiants avec leurs notes</td><td data-l="Résultat"><span class="st-ok">très bien</span></td><td data-l="À retenir">Modèle <b>imbriqué</b>. Voir l'<a href="#tpjson-ex3">exercice C</a> pour le fabriquer par programme.</td></tr>
+    <tr><td data-l="Fichier"><code>etudiants_notes.yaml</code></td><td data-l="Contenu">Les mêmes données en YAML</td><td data-l="Résultat"><span class="st-ok">identique au JSON</span></td><td data-l="À retenir">Vérifié avec un parseur : mêmes données, pour 30 % de caractères en moins. Les guillemets autour des textes sont permis mais inutiles ici.</td></tr>
+    <tr><td data-l="Fichier"><code>magasin.json</code></td><td data-l="Contenu">Un magasin et son panier</td><td data-l="Résultat"><span class="st-mid">à restructurer</span></td><td data-l="À retenir">Clés numérotées <code>produit1</code>, <code>produit2</code> et total écrit comme un texte. Corrigé dans l'<a href="#tpjson-ex1">exercice A</a>.</td></tr>
+    <tr><td data-l="Fichier"><code>note2.yml</code></td><td data-l="Contenu">4 étudiants et leurs notes</td><td data-l="Résultat"><span class="st-mid">à restructurer</span></td><td data-l="À retenir">Le nom de la matière sert de clé, quatre blocs sont recopiés, un <code>coef</code> manque. Corrigé dans l'<a href="#tpjson-ex2">exercice B</a>.</td></tr>
+    <tr><td data-l="Fichier"><code>stock….json</code></td><td data-l="Contenu">18 lignes de stock</td><td data-l="Résultat"><span class="st-mid">à nettoyer</span></td><td data-l="À retenir">Toutes les valeurs sont des chaînes, même les quantités et les prix ; un enregistrement n'a pas les mêmes clés que les autres ; trois formats de date. Voir l'<a href="#tpjson-ex4">exercice D</a>.</td></tr>
+    <tr><td data-l="Fichier"><code>ventes….json</code></td><td data-l="Contenu">2 paniers vendus</td><td data-l="Résultat"><span class="st-mid">à nettoyer</span></td><td data-l="À retenir">Les clés changent d'un panier à l'autre (<code>NetAPayer</code> / <code>Net à payer</code>, <code>Especes</code> / <code>Espèces</code>), le même numéro de facture sert deux fois, et le total ne correspond pas à la somme des lignes.</td></tr>
+  </tbody></table></div>
+  <div class="idea"><b>La leçon de ces fichiers :</b> JSONLint répond « Valid JSON » pour chacun d'eux. Un document peut être correct et mal modélisé. C'est la même différence qu'entre bien formé et valide en XML, et c'est là qu'un schéma devient utile.</div>
+
+  <h2 id="tpjson-regles">Six règles pour bien modéliser en JSON ou en YAML</h2>
+  <ol>
+    <li><b>Plusieurs choses semblables</b> → un tableau, jamais <code>produit1</code>, <code>produit2</code>.</li>
+    <li><b>Un nombre est un nombre</b> : pas de guillemets, pas d'unité collée. L'unité va dans une autre clé.</li>
+    <li><b>Une clé est un nom de rubrique</b>, pas une donnée : <code>matiere: POO</code> plutôt que <code>POO: 12</code>.</li>
+    <li><b>Les mêmes clés partout</b>, même orthographe, sans accent ni espace.</li>
+    <li><b>Les dates au format ISO</b> : <code>2026-10-05</code>. Elles se trient comme du texte et YAML les reconnaît.</li>
+    <li><b>Absence de valeur</b> → <code>null</code>, pas <code>""</code> ni <code>"0"</code>.</li>
+  </ol>
+
+  <h2 id="tpjson-exos">Quatre exercices tirés de tes fichiers</h2>
+  <div class="exo" id="tpjson-ex1"><div class="exo-h"><span class="exo-n">Ex. A</span><h2>Restructurer magasin.json</h2></div>
+    <div class="enonce"><b>Énoncé</b><p>Ce document est valide, mais un programme aura du mal à l'utiliser. Trouve <b>trois défauts de modélisation</b> et propose une version corrigée.</p></div>
+<script type="text/plain" class="src" data-lang="json" data-cap="magasin.json (ton TP, abrégé)">
+{
+  "magasin": {
+    "nom": "Mon Magasin",
+    "panier": [
+      {
+        "id_panier": "P001",
+        "statut": "En cours",
+        "produit1": [
+          { "reference": "001", "nom": "Produit A", "quantite": 10, "prix": 15.5 },
+          { "reference": "002", "nom": "Produit B", "quantite": 5, "prix": 25.0 },
+          { "reference": "003", "nom": "Produit C", "quantite": 8, "prix": 12.0 }
+        ],
+        "produit2": [
+          { "reference": "001", "nom": "Produit A", "quantite": 10, "prix": 15.5 }
+        ],
+        "total_panier": "27000.0 CFAC"
+      }
+    ]
+  }
+}
+</script>
+    <ol class="method"><li>Écris la boucle qui afficherait tous les produits : où bloque-t-elle ?</li><li>Essaie d'additionner deux totaux : de quel type sont-ils ?</li><li>Recalcule le total à partir des lignes et compare.</li></ol>
+    <details class="corr"><summary>Voir la correction (3 défauts)</summary><div class="in">
+      <ol>
+        <li><b>Clés numérotées.</b> <code>produit1</code> et <code>produit2</code> sont déjà des listes ! Une seule clé <code>produits</code> suffit, sans recopier les mêmes références.</li>
+        <li><b>Total en texte.</b> <code>"27000.0 CFAC"</code> ne s'additionne pas. Il faut un nombre, et la devise à part : <code>"XOF"</code> est le code ISO du franc CFA d'Afrique de l'Ouest.</li>
+        <li><b>Total faux.</b> 10 × 15,5 + 5 × 25 + 8 × 12 = <b>376</b>, pas 27 000. Une valeur calculable recopiée finit par mentir : soit on la calcule, soit on la vérifie.</li>
+      </ol>
+      <p>En plus : <code>panier</code> contient une liste, on l'appelle <code>paniers</code>.</p>
+<script type="text/plain" class="src" data-lang="json" data-cap="panier.json corrigé" data-file="tp-json/panier.json">
+{
+  "magasin": {
+    "nom": "Mon Magasin",
+    "paniers": [
+      {
+        "id_panier": "P001",
+        "id_client": "C001",
+        "date_achat": "2024-06-01",
+        "statut": "En cours",
+        "produits": [
+          { "reference": "001", "nom": "Produit A", "quantite": 10, "prix": 15.5 },
+          { "reference": "002", "nom": "Produit B", "quantite": 5, "prix": 25.0 },
+          { "reference": "003", "nom": "Produit C", "quantite": 8, "prix": 12.0 }
+        ],
+        "total": { "montant": 376.0, "devise": "XOF" }
+      }
+    ]
+  }
+}
+</script>
+      <div class="why"><b>À retenir</b><p>Si tu te vois écrire un numéro dans une clé, c'est qu'il te faut un tableau.</p></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="tpjson-ex2"><div class="exo-h"><span class="exo-n">Ex. B</span><h2>Alléger note2.yml avec une ancre</h2></div>
+    <div class="enonce"><b>Énoncé</b><p>Dans ton fichier, quatre étudiants ont le même bloc de notes, recopié, et la matière sert de clé. Propose une structure régulière, puis évite la recopie. (Noms et dates changés ici.)</p></div>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="note2.yml (principe de ton TP)">
+- prenom : Awa
+  nom : Sarr
+  dateNaiss : 14-03-2001
+  notes :
+    - POO : 12
+      coef : 2
+    - GL : 15
+      coef : 4
+- prenom : Omar
+  nom : Ndour
+  dateNaiss : 02-11-2000
+  notes :
+    - POO : 12
+      coef : 2
+    - GL : 15
+</script>
+    <ol class="method"><li>Écris la boucle qui calcule la moyenne : comment trouver la note si la clé change à chaque matière ?</li><li>Compare les blocs ligne à ligne : qu'est-ce qui manque dans le second ?</li><li>Pose une ancre sur le premier bloc de notes et un alias à la place du second.</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div class="in">
+<script type="text/plain" class="src" data-lang="yaml" data-cap="notes_corrige.yaml" data-file="yaml/notes_corrige.yaml">
+- prenom: Awa
+  nom: Sarr
+  dateNaiss: 2001-03-14
+  lieu: Kolda
+  notes: &notes_s1
+    - { matiere: POO, note: 12, coef: 2 }
+    - { matiere: GL, note: 15, coef: 4 }
+    - { matiere: IP, note: 18, coef: 8 }
+
+- prenom: Omar
+  nom: Ndour
+  dateNaiss: 2000-11-02
+  lieu: Thiès
+  notes: *notes_s1
+</script>
+      <ul>
+        <li><b>Clés régulières</b> : <code>matiere</code>, <code>note</code>, <code>coef</code>. Avant, pour lire la note, il fallait deviner que la clé était <code>POO</code>.</li>
+        <li><b>Ancre et alias</b> : <code>&amp;notes_s1</code> puis <code>*notes_s1</code>. Le <code>coef</code> oublié dans une des copies devient impossible.</li>
+        <li><b>Dates</b> : <code>14-03-2001</code> est lue comme une <b>chaîne</b>, <code>2001-03-14</code> comme une <b>date</b>.</li>
+        <li>L'espace avant les deux-points (<code>nom : Sarr</code>) est permise. C'est celle d'<b>après</b> qui est obligatoire.</li>
+      </ul>
+      <div class="why"><b>À retenir</b><p>L'ancre convient si les valeurs sont <b>vraiment</b> communes. Si chaque étudiant a ses propres notes, il faut écrire chaque bloc.</p></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="tpjson-ex3"><div class="exo-h"><span class="exo-n">Ex. C</span><h2>De deux listes à un document imbriqué</h2></div>
+    <div class="enonce"><b>Énoncé</b><p>À partir de <code>etudiants.json</code> et <code>notes.json</code>, fabrique <code>etudiants_notes.json</code>, où chaque étudiant contient ses notes. Signale les étudiants sans note.</p></div>
+    <div class="files">
+<script type="text/plain" class="src" data-lang="json" data-cap="etudiants.json" data-file="tp-json/etudiants.json">
+[
+  { "matricule": "ET001", "nom": "DIOP", "prenom": "Amadou", "filiere": "Informatique" },
+  { "matricule": "ET002", "nom": "FALL", "prenom": "Aissatou", "filiere": "Informatique" },
+  { "matricule": "ET005", "nom": "BA", "prenom": "Ibrahima", "filiere": "Reseaux" }
+]
+</script>
+<script type="text/plain" class="src" data-lang="json" data-cap="notes.json" data-file="tp-json/notes.json">
+[
+  { "matricule": "ET001", "matiere": "Programmation", "note": 15.5, "semestre": "Semestre 2" },
+  { "matricule": "ET001", "matiere": "Base de données", "note": 14.0, "semestre": "Semestre 2" },
+  { "matricule": "ET002", "matiere": "Programmation", "note": 17.0, "semestre": "Semestre 2" }
+]
+</script>
+    </div>
+    <ol class="method"><li>C'est une jointure SQL : la clé commune est <code>matricule</code>.</li><li>Regroupe d'abord les notes par matricule, dans un dictionnaire. Tu évites de reparcourir toutes les notes pour chaque étudiant.</li><li>Pense aux deux cas qui ne collent pas : un étudiant sans note, une note sans étudiant.</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div class="in">
+<script type="text/plain" class="src" data-lang="python" data-cap="joindre.py" data-file="tp-json/joindre.py">
+import json
+
+def lire(nom):
+    with open(nom, encoding="utf-8") as f:
+        return json.load(f)
+
+etudiants = lire("etudiants.json")
+notes = lire("notes.json")
+
+# 1. Ranger les notes par matricule : {"ET001": [note, note], ...}
+par_matricule = {}
+for n in notes:
+    cle = n.pop("matricule")                  # inutile de le répéter dans chaque note
+    par_matricule.setdefault(cle, []).append(n)
+
+# 2. Accrocher à chaque étudiant sa liste de notes
+for e in etudiants:
+    e["notes"] = par_matricule.pop(e["matricule"], [])
+    if not e["notes"]:
+        print("Attention, aucune note pour", e["matricule"])
+
+# 3. Ce qui reste ne correspond à aucun étudiant
+for cle in par_matricule:
+    print("Attention, notes sans étudiant :", cle)
+
+with open("etudiants_notes.json", "w", encoding="utf-8") as f:
+    json.dump(etudiants, f, ensure_ascii=False, indent=2)
+print("Écrit :", len(etudiants), "étudiants")
+</script>
+<script type="text/plain" class="src" data-lang="txt" data-cap="affichage obtenu">
+Attention, aucune note pour ET005
+Écrit : 3 étudiants
+</script>
+      <p>Lancé sur tes deux vrais fichiers, ce contrôle aurait trouvé tout de suite l'oubli de ET005.</p>
+      <div class="why"><b>À retenir</b><p>Passer du modèle normalisé au modèle imbriqué, c'est faire la jointure une fois pour toutes. On fabrique l'imbriqué <b>à partir</b> du normalisé ; on ne tient pas les deux à la main.</p></div>
+    </div></details>
+  </div>
+
+  <div class="exo" id="tpjson-ex4"><div class="exo-h"><span class="exo-n">Ex. D</span><h2>Nettoyer un export de stock</h2></div>
+    <div class="enonce"><b>Énoncé</b><p>Cet extrait fictif a les mêmes défauts que ton fichier de stock. Écris un programme qui donne des clés régulières, de vrais nombres et des dates ISO, puis calcule la valeur du stock.</p></div>
+<script type="text/plain" class="src" data-lang="json" data-cap="stock_brut.json" data-file="tp-json/stock_brut.json">
+[
+  { "Reference": "8", "libeleProduit": "Savon", "quantite": "4", "prixunitaire": "600", "dateExpiration": "30-05-2024" },
+  { "idDesignation": "9", "designation": "Huile 1 L", "quantite": "12", "prixunitaire": "1250", "dateExpiration": "30/12/2023" },
+  { "idDesignation": "10", "designation": "Bassine", "quantite": "3", "prixunitaire": "2000", "dateExpiration": "" }
+]
+</script>
+    <ol class="method"><li>Liste les défauts avant de coder : clés différentes, nombres entre guillemets, deux formats de date, date vide.</li><li>Décide de la structure d'arrivée, puis écris une ligne de conversion par clé.</li><li>Que vaudrait <code>"4" + "12"</code> sans conversion ?</li></ol>
+    <details class="corr"><summary>Voir la correction</summary><div class="in">
+      <div class="files">
+<script type="text/plain" class="src" data-lang="python" data-cap="nettoyer_stock.py" data-file="tp-json/nettoyer_stock.py">
+import json, re
+
+def date_iso(s):
+    """30-05-2024 ou 30/12/2023 -> 2024-05-30 ; chaîne vide -> None (null)"""
+    if not s:
+        return None
+    m = re.fullmatch(r"(\d{2})[-/](\d{2})[-/](\d{4})", s)
+    return f"{m[3]}-{m[2]}-{m[1]}" if m else s      # déjà au bon format
+
+with open("stock_brut.json", encoding="utf-8") as f:
+    brut = json.load(f)
+
+propre = []
+for p in brut:
+    propre.append({
+        "reference": p.get("idDesignation") or p.get("Reference"),   # une seule clé
+        "designation": p.get("designation") or p.get("libeleProduit"),
+        "quantite": int(p["quantite"]),                              # de vrais nombres
+        "prixUnitaire": int(p["prixunitaire"]),
+        "dateExpiration": date_iso(p["dateExpiration"]),
+    })
+
+with open("stock_propre.json", "w", encoding="utf-8") as f:
+    json.dump(propre, f, ensure_ascii=False, indent=2)
+print("Valeur du stock :", sum(p["quantite"] * p["prixUnitaire"] for p in propre))
+</script>
+<script type="text/plain" class="src" data-lang="json" data-cap="stock_propre.json">
+[
+  { "reference": "8", "designation": "Savon", "quantite": 4, "prixUnitaire": 600, "dateExpiration": "2024-05-30" },
+  { "reference": "9", "designation": "Huile 1 L", "quantite": 12, "prixUnitaire": 1250, "dateExpiration": "2023-12-30" },
+  { "reference": "10", "designation": "Bassine", "quantite": 3, "prixUnitaire": 2000, "dateExpiration": null }
+]
+</script>
+      </div>
+      <p>Affichage : <code>Valeur du stock : 23400</code>, soit 4 × 600 + 12 × 1250 + 3 × 2000. Sans conversion, <code>"4" + "12"</code> donne la chaîne <code>"412"</code>.</p>
+      <p>La référence reste une <b>chaîne</b> : on ne calcule pas avec un identifiant. Les dates vides deviennent <code>null</code>.</p>
+      <div class="why"><b>À retenir</b><p>Règle simple : si on peut faire une addition avec, c'est un nombre ; sinon, c'est une chaîne.</p></div>
+    </div></details>
+  </div>
+</section>
+
 <section class="view" id="v-qcm" hidden>
   <span class="kicker">Entraînement</span>
   <h1>QCM blanc</h1>
@@ -3118,7 +4417,7 @@ ORDER BY e.matricule;
   <p class="lead">Un sujet construit sur le modèle des TD du cours. Fais-le sur une feuille, sans document, en 2 heures, puis corrige-toi exercice par exercice.</p>
   <div class="chrono"><span class="d" id="ch-d">2:00:00</span><button class="btn primary" type="button" id="ch-go">Démarrer</button><button class="btn" type="button" id="ch-rs">Remettre à 2 h</button></div>
 
-  <div class="exo" id="sujet-ex1"><span class="exo-n">1</span><span class="bareme">4 pts</span>
+  <div class="exo" id="sujet-ex1"><span class="exo-n">1</span><span class="bareme">3 pts</span>
     <p class="q">Questions de cours</p>
     <ol>
       <li>Définis : format de données, interopérabilité.</li>
@@ -3170,7 +4469,7 @@ for (int i = 1; i < lignes.length; i++) {      // i = 1 : on saute l'en-tête
     </div></details>
   </div>
 
-  <div class="exo" id="sujet-ex3"><span class="exo-n">3</span><span class="bareme">4 pts</span>
+  <div class="exo" id="sujet-ex3"><span class="exo-n">3</span><span class="bareme">3 pts</span>
     <p class="q">Relève et corrige toutes les erreurs qui empêchent ce document d'être bien formé.</p>
 <script type="text/plain" class="src" data-lang="xml" data-cap="bibliotheque.xml">
 <?xml version="1.0" encoding="UTF-8"?>
@@ -3202,7 +4501,7 @@ for (int i = 1; i < lignes.length; i++) {      // i = 1 : on saute l'en-tête
     </div></details>
   </div>
 
-  <div class="exo" id="sujet-ex4"><span class="exo-n">4</span><span class="bareme">5 pts</span>
+  <div class="exo" id="sujet-ex4"><span class="exo-n">4</span><span class="bareme">4 pts</span>
     <p class="q">Écris la DTD externe <code>commande.dtd</code> de ce document, sachant que : une commande a au moins un produit ; le client peut avoir 0 à n téléphones ; la livraison est facultative, son mode vaut domicile, relais ou express (domicile par défaut) ; la devise vaut toujours FCFA ; les références de produits sont uniques.</p>
 <script type="text/plain" class="src" data-lang="xml" data-cap="commande.xml (données fictives)">
 <?xml version="1.0" encoding="UTF-8"?>
@@ -3225,7 +4524,7 @@ for (int i = 1; i < lignes.length; i++) {      // i = 1 : on saute l'en-tête
 </commande>
 </script>
     <ol>
-      <li>Écris la DTD. (3 pts)</li>
+      <li>Écris la DTD. (2 pts)</li>
       <li>Ces variantes sont-elles valides ? a) sans aucun <code>produit</code> ; b) <code>livraison</code> placée avant <code>total</code> ; c) deux produits avec <code>ref="P1"</code> ; d) sans téléphone ni livraison. (1 pt)</li>
       <li>On ajoute des fournisseurs <code>&lt;fournisseur fid="F1"&gt;…&lt;/fournisseur&gt;</code> avant les produits, et chaque produit désigne son fournisseur. Modifie la DTD. (1 pt)</li>
     </ol>
@@ -3335,6 +4634,62 @@ for (int i = 1; i < lignes.length; i++) {      // i = 1 : on saute l'en-tête
     </div></details>
   </div>
 
+  <div class="exo" id="sujet-ex6"><span class="exo-n">6</span><span class="bareme">3 pts</span>
+    <p class="q">Un camarade a écrit une commande en JSON, mais JSONLint la refuse.</p>
+<script type="text/plain" class="src" data-lang="json" data-cap="commande.json (données fictives)" data-bad="1">
+{
+  "numero": "C2026-001",
+  "payee": False,
+  "client": { "nom": 'Awa Ba', "telephones": ["77 000 00 00", "33 000 00 00",] },
+  "produits": [
+    { "ref": "P1", "designation": "Clavier", "quantite": 2, "prix": 7500 }
+    { "ref": "P2", "designation": "Souris : sans fil", "quantite": 1, "prix": 5000 }
+  ]
+}
+</script>
+    <ol>
+      <li>Relève les 4 erreurs et corrige-les. (1 pt)</li>
+      <li>Donne une valeur atomique de chaque type présent, un objet et un tableau. (0,5 pt)</li>
+      <li>Réécris le document corrigé en YAML, en bloc. (1 pt)</li>
+      <li>Donne un avantage de JSON sur XML et un avantage de XML sur JSON. (0,5 pt)</li>
+    </ol>
+    <details class="corr"><summary>Corrigé</summary><div class="in">
+      <p><b>1.</b> <code>False</code> → <code>false</code> ; <code>'Awa Ba'</code> → <code>"Awa Ba"</code> ; virgule en trop après le second téléphone ; virgule manquante entre les deux produits.</p>
+<script type="text/plain" class="src" data-lang="json" data-cap="commande.json corrigé" data-pair="s">
+{
+  "numero": "C2026-001",
+  "payee": false,
+  "client": { "nom": "Awa Ba", "telephones": ["77 000 00 00", "33 000 00 00"] },
+  "produits": [
+    { "ref": "P1", "designation": "Clavier", "quantite": 2, "prix": 7500 },
+    { "ref": "P2", "designation": "Souris : sans fil", "quantite": 1, "prix": 5000 }
+  ]
+}
+</script>
+      <p><b>2.</b> Chaîne : <code>"C2026-001"</code>. Nombre : <code>7500</code>. Booléen : <code>false</code>. Objet : la valeur de <code>client</code>. Tableau : la valeur de <code>telephones</code> ou de <code>produits</code>.</p>
+<script type="text/plain" class="src" data-lang="yaml" data-cap="3. commande.yaml" data-pair="s">
+numero: C2026-001
+payee: false
+client:
+  nom: Awa Ba
+  telephones:
+    - 77 000 00 00
+    - 33 000 00 00
+produits:
+  - ref: P1
+    designation: Clavier
+    quantite: 2
+    prix: 7500
+  - ref: P2
+    designation: "Souris : sans fil"
+    quantite: 1
+    prix: 5000
+</script>
+      <p>Les guillemets autour de <code>"Souris : sans fil"</code> sont obligatoires, à cause des deux-points suivis d'une espace.</p>
+      <p><b>4.</b> JSON : plus léger, typé, facile à parser (un seul suffit). XML : schéma strict (DTD, XSD), texte balisé, espaces de noms, commentaires (un seul suffit).</p>
+    </div></details>
+  </div>
+
   <div class="box tip"><span class="lbl">Méthode pour écrire une DTD ou un schéma</span>
     <ol>
       <li>Dessine l'arbre du document : racine, fils, petits-fils.</li>
@@ -3402,25 +4757,53 @@ for (int i = 1; i < lignes.length; i++) {      // i = 1 : on saute l'en-tête
       <li>Attributs en dernier ; use, default, fixed.</li>
       <li><code>xsi:noNamespaceSchemaLocation="f.xsd"</code>.</li>
     </ul></div>
+    <div class="box"><span class="lbl">Chapitre 8 · JSON</span><ul>
+      <li>JavaScript Object Notation : texte, indépendant du langage, données semi-structurées.</li>
+      <li>Atomique : chaîne, nombre, true / false, null. Complexe : objet <code>{ }</code>, tableau <code>[ ]</code>.</li>
+      <li>Objet = ensemble de paires, clé au plus une fois ; tableau = liste, types mélangés permis.</li>
+      <li>Guillemets doubles ; pas de virgule finale, ni commentaire, ni <code>True</code>.</li>
+      <li>Face à XML : plus léger et intuitif, mais ni schéma ni langage de requête associés.</li>
+      <li>Imbriqué : lecture directe, redondance. Normalisé : pas de redondance, jointures.</li>
+    </ul></div>
+    <div class="box"><span class="lbl">Chapitre 9 · YAML</span><ul>
+      <li>Espace après <code>:</code> et <code>-</code> ; indentation par espaces, <b>tabulation interdite</b>.</li>
+      <li>Type deviné : <code>3</code> entier, <code>"3"</code> chaîne, <code>~</code> nul, <code>yes</code> / <code>on</code> vrai (YAML 1.1).</li>
+      <li><code>"…"</code> gère <code>\t</code>, <code>'…'</code> non.</li>
+      <li>Flux : <code>[a, b]</code> et <code>{ a: 1 }</code> ; documents : <code>---</code> et <code>...</code>.</li>
+      <li>Ancre <code>&amp;x</code>, alias <code>*x</code> ; tags <code>!!str</code>, <code>!!set</code>, <code>!!omap</code> ; directives <code>%TAG</code>, <code>%YAML</code>.</li>
+      <li>UTF-8, 16 ou 32 seulement ; <code>safe_load</code> pour une source non fiable.</li>
+      <li>YAML 1.2 : tout JSON est du YAML. Usages : configuration, sérialisation.</li>
+    </ul></div>
   </div>
   <h2>DTD ↔ XSD</h2>
   <div class="tw dx"></div>
+
+  <h2>La même donnée en quatre formats</h2>
+  <div class="tw"><table class="t stack"><thead><tr><th>Idée</th><th>CSV</th><th>XML</th><th>JSON</th><th>YAML</th></tr></thead><tbody>
+    <tr><td data-l="Idée"><b>Une valeur nommée</b></td><td data-l="CSV">colonne <code>nom</code></td><td data-l="XML"><code>&lt;nom&gt;Diop&lt;/nom&gt;</code></td><td data-l="JSON"><code>"nom": "Diop"</code></td><td data-l="YAML"><code>nom: Diop</code></td></tr>
+    <tr><td data-l="Idée"><b>Une liste</b></td><td data-l="CSV">plusieurs lignes</td><td data-l="XML">élément répété</td><td data-l="JSON"><code>["fr", "wo"]</code></td><td data-l="YAML"><code>- fr</code> puis <code>- wo</code></td></tr>
+    <tr><td data-l="Idée"><b>Imbrication</b></td><td data-l="CSV">impossible</td><td data-l="XML">éléments fils</td><td data-l="JSON"><code>{ }</code> dans <code>{ }</code></td><td data-l="YAML">indentation</td></tr>
+    <tr><td data-l="Idée"><b>Types</b></td><td data-l="CSV">aucun</td><td data-l="XML">par le schéma</td><td data-l="JSON">oui</td><td data-l="YAML">oui, devinés</td></tr>
+    <tr><td data-l="Idée"><b>Commentaire</b></td><td data-l="CSV">non</td><td data-l="XML"><code>&lt;!-- --&gt;</code></td><td data-l="JSON">non</td><td data-l="YAML"><code>#</code></td></tr>
+    <tr><td data-l="Idée"><b>Modèle</b></td><td data-l="CSV">l'en-tête</td><td data-l="XML">DTD, XSD</td><td data-l="JSON">JSON Schema (à part)</td><td data-l="YAML">aucun dans le cours</td></tr>
+  </tbody></table></div>
 </section>
 
   </main>
 </div>
 <footer class="foot"><div class="foot-in">
   <div><b class="brand-f">Formats <em>&amp;</em> données</b><p>Cahier de révision du cours « Formats et manipulation de données », Master 1 Informatique, UASZ.</p><p>Ta progression est enregistrée dans ce navigateur seulement.</p></div>
-  <div><h6>Le cours</h6><ul><li><a href="#csv">Le format CSV</a></li><li><a href="#syntaxe">Syntaxe de XML</a></li><li><a href="#dtd">DTD</a></li><li><a href="#schema">Schéma XML</a></li></ul></div>
-  <div><h6>Corrigés</h6><ul><li><a href="#td1">TD 1</a></li><li><a href="#td2">TD 2</a></li><li><a href="#td3">TD 3</a></li><li><a href="#tp-csv">TP CSV</a></li><li><a href="#tp-xml">TP XML</a></li></ul></div>
+  <div><h6>Le cours</h6><ul><li><a href="#csv">Le format CSV</a></li><li><a href="#syntaxe">Syntaxe de XML</a></li><li><a href="#dtd">DTD</a></li><li><a href="#schema">Schéma XML</a></li><li><a href="#json">JSON</a></li><li><a href="#yaml">YAML</a></li></ul></div>
+  <div><h6>Corrigés</h6><ul><li><a href="#td1">TD 1</a></li><li><a href="#td2">TD 2</a></li><li><a href="#td3">TD 3</a></li><li><a href="#td4">TD / TP 4 (JSON)</a></li><li><a href="#tp-csv">TP CSV</a></li><li><a href="#tp-xml">TP XML</a></li><li><a href="#tp-json">TP JSON et YAML</a></li></ul></div>
   <div><h6>S'entraîner</h6><ul><li><a href="#qcm">QCM blanc</a></li><li><a href="#sujet">Sujet sur table</a></li><li><a href="#memo">Fiche mémo</a></li></ul></div>
-  <p class="legal">Réalisé à partir des supports du cours du Pr Ibrahima DIOP, réexpliqués pour la révision. Les supports PDF originaux ne sont pas inclus. Les fichiers corrigés ont été vérifiés avec un validateur XML (DTD et XSD).</p>
+  <p class="legal">Réalisé à partir des supports du cours du Pr Ibrahima DIOP, réexpliqués pour la révision. Les chapitres JSON et YAML s'appuient sur le cours NFE04 du CNAM (R. Fournier-S'niehotta, P. Rigaux, N. Travers) et sur l'« Introduction à YAML » de Michel Casabianca. Les supports PDF originaux ne sont pas inclus. Les fichiers corrigés ont été vérifiés avec un validateur XML (DTD et XSD) et des parseurs JSON et YAML ; les programmes Python et Java du TP 4 ont été exécutés.</p>
 </div></footer>
 <dialog class="search" id="search" aria-label="Rechercher dans le site">
   <div class="search-in"><input type="search" id="s-in" placeholder="Chercher une notion, un exercice…" autocomplete="off" aria-label="Recherche"><button class="btn" id="s-x" type="button">Fermer</button></div>
   <ul class="search-res" id="s-res"></ul>
 </dialog>
 <script src="assets/js/questions.js"></script>
+<script src="assets/js/formats.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cours code="INF411">
+  <intitule>Formats de données</intitule>
+  <credits>4</credits>
+  <obligatoire>true</obligatoire>
+  <seances>
+    <seance>lundi</seance>
+    <seance>jeudi</seance>
+  </seances>
+</cours>

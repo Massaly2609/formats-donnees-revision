@@ -1,0 +1,43 @@
+{
+  "universite": {
+    "sigle": "UASZ",
+    "nom": "Université Assane Seck de Ziguinchor",
+    "adresse": { "ville": "Ziguinchor", "pays": "Sénégal" }
+  },
+  "etudiants": [
+    { "matricule": "ET001", "nom": "Diop", "prenom": "Amadou", "langues": ["fr", "wo"] },
+    { "matricule": "ET002", "nom": "Fall", "prenom": "Aissatou", "langues": ["fr", "en"] },
+    { "matricule": "ET003", "nom": "Ndiaye", "prenom": "Moussa", "langues": [] }
+  ],
+  "cours": [
+    {
+      "code": "INF411",
+      "intitule": "Formats de données",
+      "credits": 4,
+      "horaires": [["lundi", "08:00", "10:00"], ["jeudi", "15:00", "17:00"]],
+      "evaluation": {
+        "epreuves": [
+          { "type": "Contrôle continu", "poids": 0.4 },
+          { "type": "Examen", "poids": 0.6 }
+        ],
+        "sessions": { "normale": "2027-02-15", "rattrapage": null }
+      }
+    },
+    {
+      "code": "INF412",
+      "intitule": "Bases de données avancées",
+      "credits": 5,
+      "horaires": [["mardi", "10:00", "13:00"]],
+      "evaluation": {
+        "epreuves": [{ "type": "Examen", "poids": 1.0 }],
+        "sessions": { "normale": "2027-02-17", "rattrapage": "2027-04-12" }
+      }
+    }
+  ],
+  "inscriptions": [
+    { "etudiant": "ET001", "cours": "INF411", "dateInscription": "2026-10-05" },
+    { "etudiant": "ET001", "cours": "INF412", "dateInscription": "2026-10-06" },
+    { "etudiant": "ET002", "cours": "INF411", "dateInscription": "2026-10-05" },
+    { "etudiant": "ET003", "cours": "INF412", "dateInscription": "2026-10-08" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "universite": { "sigle": "UASZ", "ville": "Ziguinchor" },
+  "etudiants": [
+    { "matricule": "ET001", "nom": "Diop" },
+    { "matricule": "ET002", "nom": "Fall" }
+  ],
+  "cours": [
+    { "code": "INF411", "credits": 4 },
+    { "code": "INF412", "credits": 5 }
+  ],
+  "inscriptions": [
+    { "etudiant": "ET001", "cours": "INF411", "validee": true }
+  ]
+}

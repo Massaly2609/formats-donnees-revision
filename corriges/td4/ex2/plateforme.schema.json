@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plateforme universitaire (modèle normalisé)",
+  "type": "object",
+  "required": ["etudiants", "cours", "inscriptions"],
+  "additionalProperties": false,
+  "properties": {
+    "etudiants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["matricule", "nom", "email"],
+        "additionalProperties": false,
+        "properties": {
+          "matricule": { "type": "string", "pattern": "^ET[0-9]{3}$" },
+          "nom": { "type": "string", "minLength": 1 },
+          "email": { "type": "string", "pattern": "^[^@ ]+@[^@ ]+$" }
+        }
+      }
+    },
+    "cours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "intitule", "credits"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "pattern": "^INF[0-9]{3}$" },
+          "intitule": { "type": "string" },
+          "credits": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "inscriptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["etudiant", "cours", "dateInscription"],
+        "additionalProperties": false,
+        "properties": {
+          "etudiant": { "type": "string" },
+          "cours": { "type": "string" },
+          "dateInscription": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+defaut: &defaut
+  moteur: postgresql
+  hote: localhost
+  port: 5432
+
+developpement:
+  <<: *defaut
+  base: notes_dev
+
+production:
+  <<: *defaut
+  hote: db.example.sn
+  base: notes_prod

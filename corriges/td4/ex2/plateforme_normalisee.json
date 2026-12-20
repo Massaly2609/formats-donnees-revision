@@ -1,0 +1,15 @@
+{
+  "etudiants": [
+    { "matricule": "ET001", "nom": "Diop", "email": "amadou.diop@example.sn" },
+    { "matricule": "ET002", "nom": "Fall", "email": "aissatou.fall@example.sn" }
+  ],
+  "cours": [
+    { "code": "INF411", "intitule": "Formats de données", "credits": 4 },
+    { "code": "INF412", "intitule": "Bases de données avancées", "credits": 5 }
+  ],
+  "inscriptions": [
+    { "etudiant": "ET001", "cours": "INF411", "dateInscription": "2026-10-05" },
+    { "etudiant": "ET001", "cours": "INF412", "dateInscription": "2026-10-06" },
+    { "etudiant": "ET002", "cours": "INF411", "dateInscription": "2026-10-05" }
+  ]
+}

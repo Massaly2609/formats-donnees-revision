@@ -1,0 +1,5 @@
+[
+  { "matricule": "ET001", "matiere": "Programmation", "note": 15.5, "semestre": "Semestre 2" },
+  { "matricule": "ET001", "matiere": "Base de données", "note": 14.0, "semestre": "Semestre 2" },
+  { "matricule": "ET002", "matiere": "Programmation", "note": 17.0, "semestre": "Semestre 2" }
+]
